@@ -1,0 +1,12 @@
+{
+  "name": "notify-watch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "puppeteer-core": "^25.17.0",
+    "puppeteer-extra": "^3.3.2",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}

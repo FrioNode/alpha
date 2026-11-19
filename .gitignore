@@ -1,0 +1,30 @@
+# Secrets — never commit
+alpha.env
+*.env
+.env
+
+# Real config (live values) — only *.example.json is committed
+config.json
+*/config.json
+
+# Runtime state
+*-state.json
+events.jsonl
+sent-openers.json
+panel-dump.html
+
+# Browser profiles
+profile/
+BraveAutomation/
+BraveAutomation2/
+
+# Deps + logs
+node_modules/
+*.log
+
+# Backups
+*.bak-*
+*.pristine
+
+# OS
+.DS_Store
