@@ -11,29 +11,12 @@ import dotenv from "dotenv";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
+import configLib from "../lib/config.cjs";
+import timeLib from "../lib/time.cjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Deep-merge shared config (../config.json) with service config
-// (./config.json); service values win. Arrays replace, not merge.
-function deepMerge(target, source) {
-    const out = { ...target };
-    for (const [k, v] of Object.entries(source)) {
-        if (v && typeof v === "object" && !Array.isArray(v) &&
-            out[k] && typeof out[k] === "object" && !Array.isArray(out[k])) {
-            out[k] = deepMerge(out[k], v);
-        } else {
-            out[k] = v;
-        }
-    }
-    return out;
-}
-function loadConfig() {
-    const shared = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf-8"));
-    const service = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf-8"));
-    return deepMerge(shared, service);
-}
-const config = loadConfig();
+const config = configLib.loadConfig(__dirname);
 
 // Secrets from ../alpha.env (run.sh sources it; dotenv is the fallback).
 dotenv.config({ path: path.join(__dirname, "..", config.envFile) });
@@ -158,43 +141,8 @@ function recordMessaged(chat) {
     }
 }
 
-// ============ TIME PARSING ============
-// Parses the chat card's last-message timestamp ("5m", "2h", "Yesterday",
-// "14:32", "just now") into minutes ago. Unparseable -> Infinity (old).
-// Unit conversions, not tunables.
-const MIN_PER_HOUR = 60;
-const MIN_PER_DAY = 1440;
-const MS_PER_MIN = 60000;
-function parseLastMessageMinutes(timeStr) {
-    if (!timeStr) return Infinity;
-    const s = String(timeStr).toLowerCase().trim();
-    if (!s) return Infinity;
-
-    if (s.includes("just now") || s === "now" || s === "a moment ago") return 0;
-
-    let m = s.match(/(\d+)\s*m(in|inute|inutes)?\b/);
-    if (m) return parseInt(m[1], 10);
-
-    m = s.match(/(\d+)\s*h(our|ours|r|rs)?\b/);
-    if (m) return parseInt(m[1], 10) * MIN_PER_HOUR;
-
-    m = s.match(/(\d+)\s*d(ay|ays)?\b/);
-    if (m) return parseInt(m[1], 10) * MIN_PER_DAY;
-
-    if (s.includes("yesterday")) return MIN_PER_DAY;
-
-    m = s.match(/^(\d{1,2}):(\d{2})/);
-    if (m) {
-        const now = new Date();
-        const then = new Date();
-        then.setHours(parseInt(m[1], 10), parseInt(m[2], 10), 0, 0);
-        let diff = (now - then) / MS_PER_MIN;
-        if (diff < 0) diff += MIN_PER_DAY;
-        return diff;
-    }
-
-    return Infinity;
-}
+// Timestamp parser lives in ../lib/time.cjs (shared with letter-bot).
+const { parseLastMessageMinutes } = timeLib;
 
 // Pick the last N chats (bottom of list = least recently touched),
 // then drop any whose last message is younger than minMinutes.
@@ -419,7 +367,7 @@ async function extractChatLinks(page) {
                     online: isWomanOnline,
                 };
             }),
-            BASE_URL, config.paths.chat
+            BASE_URL, config.paths.chance
         );
 
         const unique = [...new Map(chats.map(c => [c.chatId, c])).values()];
@@ -634,7 +582,7 @@ async function sendMessagesToAllChats(page, chats, maxRetries = MAX_RETRIES) {
         userDataDir: path.join(__dirname, config.profileDir),
         defaultViewport: null,
         args: [
-            ...config.browserArgs,
+            ...config.browser.args,
             ...(PROXY_HOST ? [`--proxy-server=${PROXY_HOST}`] : [])
         ]
     });

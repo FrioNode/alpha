@@ -1,6 +1,6 @@
 #!/bin/bash
-# Run the alpha.date notification watcher headed under Xvfb.
-# Config lives in config.json (+ ../config.json); secrets in ../alpha.env.
+# watcher: likes + profile views get a flirty opener. Config in config.json
+# (+ ../config.json); secrets from ../alpha.env (sourced, never printed).
 cd "$(dirname "$0")" || exit 1
-if [ -f ../alpha.env ]; then set -a; . ../alpha.env; set +a; fi
-exec xvfb-run -a node watch.js
+set -a; source ../alpha.env; set +a
+exec xvfb-run -a node watch.cjs

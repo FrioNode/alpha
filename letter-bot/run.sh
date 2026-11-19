@@ -1,7 +1,7 @@
 #!/bin/bash
-# letter-bot: alpha.date letters bot. All config in config.json (+ ../config.json);
-# secrets come from ../alpha.env (sourced, never printed). Env vars still
-# override config when set (PROXY, BROWSER_PATH, HEADLESS).
-cd "$(dirname "$0")"
+# letter-bot: queued letters to men on the Letters list. Config in
+# config.json (+ ../config.json); secrets from ../alpha.env (sourced,
+# never printed). Env vars override config (PROXY, BROWSER_PATH, HEADLESS).
+cd "$(dirname "$0")" || exit 1
 set -a; source ../alpha.env; set +a
 exec xvfb-run -a node newletter.js

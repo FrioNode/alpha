@@ -1,4 +1,4 @@
-// watch.js — alpha.date notification watcher.
+// watch.cjs — alpha.date notification watcher.
 // Polls the docked Notifications panel on /chat and logs new notifications,
 // classifying red vs plain by colour. dryRun (config) only logs what it
 // WOULD do; it never clicks, opens or sends anything.
@@ -13,31 +13,11 @@ const os = require('os');
 const fs = require('fs');
 const puppeteer = require('puppeteer-extra');
 const StealthPlugin = require('puppeteer-extra-plugin-stealth');
+const { loadConfig } = require('../lib/config.cjs');
 
 puppeteer.use(StealthPlugin());
 
-function deepMerge(base, over) {
-  const out = { ...base };
-  for (const [k, v] of Object.entries(over)) {
-    const bothObj = v && typeof v === 'object' && !Array.isArray(v)
-      && base[k] && typeof base[k] === 'object' && !Array.isArray(base[k]);
-    out[k] = bothObj ? deepMerge(base[k], v) : v;
-  }
-  return out;
-}
-
-function loadConfig() {
-  const sharedPath = path.join(__dirname, '..', 'config.json');
-  const servicePath = path.join(__dirname, 'config.json');
-  if (!fs.existsSync(sharedPath)) throw new Error('shared config not found: ' + sharedPath);
-  let cfg = JSON.parse(fs.readFileSync(sharedPath, 'utf8'));
-  if (fs.existsSync(servicePath)) {
-    cfg = deepMerge(cfg, JSON.parse(fs.readFileSync(servicePath, 'utf8')));
-  }
-  return cfg;
-}
-
-const CONFIG = loadConfig();
+const CONFIG = loadConfig(__dirname);
 const T = CONFIG.timeouts;
 const POLL_MS = process.env.POLL_MS ? parseInt(process.env.POLL_MS, 10) : CONFIG.pollMs;
 const DRY_RUN = process.env.DRY_RUN !== undefined ? process.env.DRY_RUN.toLowerCase() !== 'false' : CONFIG.dryRun;

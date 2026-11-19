@@ -4,25 +4,12 @@ import dotenv from "dotenv";
 import path from "path";
 import fs from "fs";
 import { fileURLToPath } from "url";
+import configLib from "../lib/config.cjs";
+import timeLib from "../lib/time.cjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Config: shared ../config.json + local config.json, deep-merged (local wins).
-function deepMerge(base, over) {
-    const out = { ...base };
-    for (const [k, v] of Object.entries(over)) {
-        const bothObjects = v && typeof v === "object" && !Array.isArray(v)
-            && out[k] && typeof out[k] === "object" && !Array.isArray(out[k]);
-        out[k] = bothObjects ? deepMerge(out[k], v) : v;
-    }
-    return out;
-}
-function loadConfig() {
-    const shared = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf-8"));
-    const service = JSON.parse(fs.readFileSync(path.join(__dirname, "config.json"), "utf-8"));
-    return deepMerge(shared, service);
-}
-const config = loadConfig();
+const config = configLib.loadConfig(__dirname);
 
 // Secrets from alpha.env (run.sh sources it too); never in config files.
 dotenv.config({ path: path.join(__dirname, "..", config.envFile) });
@@ -137,45 +124,15 @@ async function humanType(page, selector, text) {
     await sleep(randRange(config.typing.settle));
 }
 
-async function setZoom(page, level = config.zoomLevel) {
+async function setZoom(page, level = config.zoom) {
     await page.evaluate((zoomLevel) => {
         document.body.style.zoom = zoomLevel;
     }, level);
     console.log(`🔍 Zoom set to ${Math.round(level * 100)}%`);
 }
 
-// ============ TIMESTAMP PARSER ============
-// Returns approx minutes since last message. Infinity if unparseable.
-function parseLastMessageMinutes(timeStr) {
-    if (!timeStr) return Infinity;
-    const s = String(timeStr).toLowerCase().trim();
-    if (!s) return Infinity;
-
-    if (s.includes("just now") || s === "now" || s === "a moment ago") return 0;
-
-    let m = s.match(/(\d+)\s*m(in|inute|inutes)?\b/);
-    if (m) return parseInt(m[1], 10);
-
-    m = s.match(/(\d+)\s*h(our|ours|r|rs)?\b/);
-    if (m) return parseInt(m[1], 10) * 60;
-
-    m = s.match(/(\d+)\s*d(ay|ays)?\b/);
-    if (m) return parseInt(m[1], 10) * 1440;
-
-    if (s.includes("yesterday")) return 1440;
-
-    m = s.match(/^(\d{1,2}):(\d{2})/);
-    if (m) {
-        const now = new Date();
-        const then = new Date();
-        then.setHours(parseInt(m[1], 10), parseInt(m[2], 10), 0, 0);
-        let diff = (now - then) / 60000;
-        if (diff < 0) diff += 1440;
-        return diff;
-    }
-
-    return Infinity;
-}
+// Timestamp parser lives in ../lib/time.cjs (shared with chance-bot).
+const { parseLastMessageMinutes } = timeLib;
 
 // ============ MODULAR FUNCTIONS ============
 async function login(page) {
