@@ -14,6 +14,8 @@ import { fileURLToPath } from "url";
 import configLib from "../lib/config.cjs";
 import timeLib from "../lib/time.cjs";
 
+puppeteer.use(StealthPlugin());
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const config = configLib.loadConfig(__dirname);
@@ -231,14 +233,57 @@ async function login(page) {
         await sleep(rand(DELAYS.loginBetweenFields.min, DELAYS.loginBetweenFields.max));
         await humanType(page, 'input[data-testid="password"]', pass);
         await sleep(rand(DELAYS.loginBeforeSubmit.min, DELAYS.loginBeforeSubmit.max));
-        await page.locator('button[data-testid="submit-btn"]').click();
-        await page.waitForFunction(() => {
-            return !document.querySelector('[data-testid="login-form"]');
-        }, { timeout: TIMEOUTS.navigation });
-        console.log("✅ Login successful!");
-        return true;
+        // Submit up to 3 times: the site sometimes rejects the first attempt
+        // with a "Login failed" modal even when the credentials are correct
+        // (the captcha re-scores each submit — a retry usually passes). The
+        // old code waited a flat 60s staring at the failed modal and never
+        // retried.
+        for (let attempt = 1; attempt <= 3; attempt++) {
+            await page.locator('button[data-testid="submit-btn"]').click();
+            const outcome = await page.waitForFunction(() => {
+                if (!document.querySelector('[data-testid="login-form"]')) return 'ok';
+                if (document.body.innerText.includes('Login failed')) return 'failed';
+                return false;
+            }, { timeout: 20000, polling: 500 }).then(h => h.jsonValue()).catch(() => 'timeout');
+            if (outcome === 'ok') {
+                console.log("✅ Login successful!");
+                return true;
+            }
+            console.log(`⚠️ Login attempt ${attempt} ${outcome === 'failed' ? 'rejected by site' : 'timed out'}${attempt < 3 ? ', retrying...' : ''}`);
+            if (attempt < 3) {
+                await page.evaluate(() => {
+                    const gotIt = [...document.querySelectorAll('button')].find(b => b.innerText.trim() === 'Got it');
+                    if (gotIt) gotIt.click();
+                }).catch(() => {});
+                await page.waitForFunction(() => !document.body.innerText.includes('Login failed'), { timeout: 5000, polling: 500 }).catch(() => {});
+                await sleep(5000);
+            }
+        }
+        console.log("❌ Login failed after 3 attempts");
+        return false;
     } catch (error) {
         console.log(`❌ Login failed: ${error.message}`);
+        try {
+            const diag = await page.evaluate(() => {
+                const form = document.querySelector('[data-testid="login-form"]');
+                const email = document.querySelector('input[data-testid="email"]');
+                const pass = document.querySelector('input[data-testid="password"]');
+                const btn = document.querySelector('button[data-testid="submit-btn"]');
+                return {
+                    url: location.href,
+                    formPresent: !!form,
+                    emailLen: email ? email.value.length : -1,
+                    passLen: pass ? pass.value.length : -1,
+                    btnDisabled: btn ? btn.disabled : null,
+                    btnVisible: btn ? !!(btn.offsetWidth || btn.offsetHeight) : null,
+                    turnstile: !!document.querySelector('.cf-turnstile, iframe[src*="challenges.cloudflare"]'),
+                    bodyText: document.body ? document.body.innerText.slice(0, 400) : ''
+                };
+            });
+            console.log('🔍 Login diag: ' + JSON.stringify(diag));
+            await page.screenshot({ path: '/tmp/chance-login-fail.png' });
+            console.log('🔍 Screenshot saved: /tmp/chance-login-fail.png');
+        } catch (d) { console.log('🔍 Diag failed: ' + d.message); }
         return false;
     }
 }
