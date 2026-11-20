@@ -141,7 +141,8 @@ async function readNotifications(page) {
     }
     const els = Array.from(panel.querySelectorAll('*'));
     for (const el of els) {
-      if (el.closest('[data-testid^="notification-"]')) continue;
+      const _anc = el.closest('[data-testid]');
+      if (_anc && /^notification-\d+$/.test(_anc.getAttribute('data-testid'))) continue;
       const t = (el.innerText || '').trim();
       if (!t || t.length > 200) continue;
       const m = t.match(/^(.{1,40}?),\s*(\d{2,3})[\s\n]+([\s\S]{3,120})$/);
@@ -174,11 +175,13 @@ function classify(item) {
   return red ? 'RED' : 'plain';
 }
 
-// What the watcher replies to (his rule, 2026-11-16): likes and profile
-// views ONLY — nothing else. Both arrive as plain notifications
-// ("Liked your profile" / "View profile"), so they need a message-text
-// match, not the red check. RED notifications are NOT sent on.
+// What the watcher replies to (his rule, 2026-11-20): viewed ("View profile"),
+// liked ("Liked your profile"), winked ("Sent a wink") — and NOTHING else.
+// Blue users ("please write him a letter/message") are IGNORED completely.
+// Even if we've interacted with the man before, still send the opener.
 function shouldSend(item, kind) {
+  // Blue users: "please write him a letter/message" — IGNORE completely.
+  if (/please write him/i.test(item.msg)) return false;
   return Object.values(NOTIF_TYPES).includes(item.msg);
 }
 
