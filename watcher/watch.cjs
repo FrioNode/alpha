@@ -325,6 +325,7 @@ async function main() {
     headless: HEADLESS ? 'new' : false,
     executablePath: BROWSER_PATH,
     userDataDir: PROFILE_DIR,
+    protocolTimeout: 600000,
     args,
   });
   const page = (await browser.pages())[0] || (await browser.newPage());
