@@ -452,7 +452,7 @@ async function sendMessageToChat(page, chat, message, maxRetries = MAX_RETRIES) 
 
             await page.goto(chat.url, {
                 waitUntil: "networkidle2",
-                timeout: TIMEOUTS.send
+                timeout: TIMEOUTS.navigation
             });
 
             // Await the composer (no fixed sleep): waitForSelector resolves

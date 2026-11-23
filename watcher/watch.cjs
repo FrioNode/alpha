@@ -327,6 +327,7 @@ async function main() {
     userDataDir: PROFILE_DIR,
     protocolTimeout: 600000,
     args,
+    protocolTimeout: 600000,
   });
   const page = (await browser.pages())[0] || (await browser.newPage());
   await page.setViewport(CONFIG.browser.viewport);
