@@ -1,1 +1,44 @@
-{"baseUrl":"https://alpha.date","browser":{"args":["--no-first-run","--no-default-browser-check"],"headless":false,"path":"/usr/bin/chromium"},"delays":{"afterReload":2000},"envFile":"alpha.env","proxy":"socks5://YOUR_PROXY_HOST:1080","timeouts":{"navigation":60000,"reload":15000,"selector":10000,"send":20000,"waitFor":15000},"tunnel":{"host":"YOUR_TUNNEL_HOST","localPort":1080,"port":2222,"reconnectDelaySec":5,"serverAliveCountMax":3,"serverAliveInterval":30,"user":"YOUR_TUNNEL_USER"},"typing":{"clickPause":{"max":400,"min":150},"mouseMoveSteps":8,"sentencePause":{"max":900,"min":400}},"zoom":0.65}
+{
+  "baseUrl": "https://alpha.date",
+  "browser": {
+    "args": [
+      "--no-first-run",
+      "--no-default-browser-check"
+    ],
+    "headless": false,
+    "path": "/usr/bin/brave-browser"
+  },
+  "delays": {
+    "afterReload": 2000
+  },
+  "envFile": "alpha.env",
+  "proxy": "socks5://YOUR_PROXY_HOST:1080",
+  "timeouts": {
+    "navigation": 60000,
+    "reload": 15000,
+    "selector": 10000,
+    "send": 20000,
+    "waitFor": 15000
+  },
+  "tunnel": {
+    "host": "YOUR_TUNNEL_HOST",
+    "localPort": 1080,
+    "port": 2222,
+    "reconnectDelaySec": 5,
+    "serverAliveCountMax": 3,
+    "serverAliveInterval": 30,
+    "user": "YOUR_TUNNEL_USER"
+  },
+  "typing": {
+    "clickPause": {
+      "max": 400,
+      "min": 150
+    },
+    "mouseMoveSteps": 8,
+    "sentencePause": {
+      "max": 900,
+      "min": 400
+    }
+  },
+  "zoom": 0.65
+}
