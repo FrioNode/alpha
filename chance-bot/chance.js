@@ -302,7 +302,7 @@ async function goToChance(page) {
     }
 }
 
-async function filterByMessages(page) {
+async function filterByMessagesAttempt(page) {
     console.log("📧 Filtering by Messages...");
     try {
         await page.waitForSelector('[data-testid="messages-button"]', {
@@ -331,6 +331,26 @@ async function filterByMessages(page) {
         console.log(`❌ Filter failed: ${error.message}`);
         return false;
     }
+}
+
+// Wrapper: one hard reload + retry on failure. alpha.date deploys
+// invalidate the JS bundles the cached HTML references, so a stale cached
+// page renders blank and the filter button never appears (2026-11-24 —
+// every round failed until the profile cache was cleared). Bypassing the
+// cache fetches fresh HTML and the retry succeeds. The cache stays enabled
+// for normal loads; only this recovery reload bypasses it.
+async function filterByMessages(page) {
+    if (await filterByMessagesAttempt(page)) return true;
+    console.log('🔄 Filter failed — hard-reloading (stale cached build?) and retrying once...');
+    try {
+        await page.setCacheEnabled(false);
+        await page.reload({ waitUntil: 'networkidle2', timeout: TIMEOUTS.navigation });
+    } catch (e) {
+        console.log(`⚠️ Hard reload failed: ${e.message}`);
+    } finally {
+        await page.setCacheEnabled(true);
+    }
+    return filterByMessagesAttempt(page);
 }
 
 async function loadMoreChats(page, times) {

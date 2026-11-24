@@ -236,12 +236,30 @@ async function ensureLoggedIn(page) {
   // Wait up to 120s for the dashboard, the login form, or the security
   // check to clear. Logged in is only concluded when dashboard markers
   // (Notifications + All chats) are actually visible.
-  for (let i = 0; i < T.loginFormPolls; i++) {
+  // Two attempts: if neither the dashboard nor the login form appears, the
+  // page may be blank from a stale cached build (alpha.date deploys
+  // invalidate the JS bundles the cached HTML references — 2026-11-24).
+  // One hard reload fetches fresh HTML, then the check runs once more.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    for (let i = 0; i < T.loginFormPolls; i++) {
+      const st = await pageState(page);
+      if (st.challenge) { log('security check present, waiting...'); await sleep(T.dashboardPollMs); continue; }
+      if (st.hasNotif && st.hasNav) { log('already logged in, dashboard visible'); return; }
+      if (st.hasPw) break;
+      await sleep(T.dashboardPollMs);
+    }
     const st = await pageState(page);
-    if (st.challenge) { log('security check present, waiting...'); await sleep(T.dashboardPollMs); continue; }
-    if (st.hasNotif && st.hasNav) { log('already logged in, dashboard visible'); return; }
     if (st.hasPw) break;
-    await sleep(T.dashboardPollMs);
+    if (attempt === 0) {
+      log('no dashboard and no login form — hard-reloading (stale cached build?) and re-checking once...');
+      try {
+        await page.setCacheEnabled(false);
+        await page.reload({ waitUntil: 'domcontentloaded', timeout: T.navigation });
+      } catch (e) { log('hard reload warn:', e.message); }
+      finally { await page.setCacheEnabled(true); }
+    } else {
+      throw new Error('timed out: no login form and no dashboard (url=' + st.url + ')');
+    }
   }
   const st = await pageState(page);
   if (!st.hasPw) throw new Error('timed out: no login form and no dashboard (url=' + st.url + ')');
