@@ -20,8 +20,9 @@ if (!EMAIL || !PASSWORD) {
     throw new Error("ALPHA_EMAIL and ALPHA_PASSWORD must be set — source alpha.env first.");
 }
 
-// Env vars override config.
-const PROXY = process.env.PROXY || config.proxy;
+// Env vars override config. PROXY=none (or empty) in alpha.env = direct, no proxy.
+const PROXY = configLib.resolveProxy(process.env.PROXY, config.proxy);
+console.log(`🌐 Proxy: ${PROXY || 'none (direct)'}`);
 const BROWSER_PATH = process.env.BROWSER_PATH || config.browser.path;
 const HEADLESS = process.env.HEADLESS !== undefined
     ? process.env.HEADLESS === "true"
@@ -544,7 +545,7 @@ async function sendLettersToAllChats(page, chats, maxRetries = config.maxRetries
         defaultViewport: null,
         args: [
             ...config.browser.args,
-            "--proxy-server=" + PROXY
+            ...(PROXY ? ["--proxy-server=" + PROXY] : [])
         ]
     });
 

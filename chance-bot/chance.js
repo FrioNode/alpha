@@ -37,8 +37,9 @@ const CHATS_PER_ROUND = config.chatsPerRound;
 const MIN_MINUTES_SINCE_LAST_MSG = config.minMinutesSinceLast;
 const MAX_RETRIES = config.maxRetries;
 
-// Env overrides (config is the default).
-const PROXY = process.env.PROXY || config.proxy;
+// Env overrides (config is the default). PROXY=none (or empty) in alpha.env = direct, no proxy.
+const PROXY = configLib.resolveProxy(process.env.PROXY, config.proxy);
+console.log(`🌐 Proxy: ${PROXY || 'none (direct)'}`);
 const BROWSER_PATH = process.env.BROWSER_PATH || config.browser.path;
 const HEADLESS = process.env.HEADLESS !== undefined ? process.env.HEADLESS === "true" : config.browser.headless;
 
