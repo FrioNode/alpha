@@ -4,7 +4,7 @@
 // repeat forever until the shift-stop kills the process.
 // Persistence: sent-state.json (per-shift, date-keyed) so a restart
 // never re-messages a man already messaged this shift.
-// All settings live in config.json (service) + ../config.json (shared).
+// All settings live in ../config.json (shared + chance sections).
 import puppeteer from "puppeteer-extra";
 import StealthPlugin from "puppeteer-extra-plugin-stealth";
 import dotenv from "dotenv";

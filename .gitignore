@@ -3,9 +3,8 @@ alpha.env
 *.env
 .env
 
-# Real config (live values) — only *.example.json is committed
-config.json
-*/config.json
+# config.json is committed (one file, no secrets in it; per-host values
+# like PROXY and BROWSER_PATH live in alpha.env and override it)
 
 # Runtime state
 *-state.json

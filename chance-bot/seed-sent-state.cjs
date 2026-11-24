@@ -4,7 +4,8 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const config = require('./config.json');
+const { loadConfig } = require('../lib/config.cjs');
+const config = loadConfig(__dirname);
 // One-off seed params: the PM2 log + the line where the 2026-11-18 shift started.
 const SEED_LOG_FILE = '~/.pm2/logs/chance-bot-out.log';
 const SEED_START_LINE = 1043;

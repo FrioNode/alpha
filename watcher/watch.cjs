@@ -3,8 +3,8 @@
 // classifying red vs plain by colour. dryRun (config) only logs what it
 // WOULD do; it never clicks, opens or sends anything.
 //
-// Config: ../config.json (shared) deep-merged with ./config.json (service
-// overrides shared). Env vars override config for infra/secrets: PROXY,
+// Config: ../config.json — the shared section deep-merged with the watcher
+// section. Env vars override config for infra/secrets: PROXY,
 // BROWSER_PATH, HEADLESS, POLL_MS, DRY_RUN. Credentials: ALPHA_EMAIL /
 // ALPHA_PASSWORD from alpha.env (repo root first, then ~/alpha.env,
 // ./alpha.env, ./.env). Never printed, never logged.
