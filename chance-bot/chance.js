@@ -659,11 +659,10 @@ async function sendMessagesToAllChats(page, chats, maxRetries = MAX_RETRIES) {
     // on one brand-new tab and close the rest, so a restart never inherits
     // a wedged tab. Always exactly one tab.
     const page = await browser.newPage();
-    for (const p of (await browser.pages()).filter((p) => p !== page)) {
-      await p.close().catch(() => {});
-    }
+    const staleTabs = (await browser.pages()).filter((p) => p !== page);
+    for (const p of staleTabs) await p.close().catch(() => {});
     if (PROXY_AUTH) await page.authenticate(PROXY_AUTH);
-    if (pages.length > 1) console.log(`📑 Closed ${pages.length - 1} stale tab(s), reusing one tab.`);
+    if (staleTabs.length > 0) console.log(`📑 Closed ${staleTabs.length} stale tab(s), using one fresh tab.`);
 
     // ============ SILENT NETWORK MONITORING (only logs real errors) ============
     page.on('requestfailed', request => {

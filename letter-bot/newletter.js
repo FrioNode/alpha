@@ -575,10 +575,9 @@ async function sendLettersToAllChats(page, chats, maxRetries = config.maxRetries
     // on one brand-new tab and close the rest, so a restart never inherits
     // a wedged tab. Always exactly one tab.
     const page = await browser.newPage();
-    for (const p of (await browser.pages()).filter((p) => p !== page)) {
-      await p.close().catch(() => {});
-    }
-    if (pages.length > 1) console.log(`📑 Closed ${pages.length - 1} stale tab(s), reusing one tab.`);
+    const staleTabs = (await browser.pages()).filter((p) => p !== page);
+    for (const p of staleTabs) await p.close().catch(() => {});
+    if (staleTabs.length > 0) console.log(`📑 Closed ${staleTabs.length} stale tab(s), using one fresh tab.`);
 
     page.on('requestfailed', request => {
         const failure = request.failure();
