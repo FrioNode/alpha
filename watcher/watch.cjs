@@ -56,6 +56,20 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+// An evaluate with its own deadline. Puppeteer's protocolTimeout (600s) is
+// the only bound on page.evaluate, so a wedged renderer hangs the whole
+// login for 10 minutes before FATAL — exactly the 13:01 -> 13:11 and
+// 13:11 -> 13:21 crash loop on 2026-11-26. Race it so a stuck evaluate
+// fails fast (30s) and the caller can relaunch a fresh browser instead.
+// NOTE: after a timeout the underlying CDP call may still be pending, so
+// never reuse that page/browser — relaunch (see main() login retry).
+function evalWithTimeout(page, fn, ms, label) {
+  return Promise.race([
+    page.evaluate(fn),
+    sleep(ms).then(() => { throw new Error(label + ' timed out after ' + (ms / 1000) + 's'); }),
+  ]);
+}
+
 function isReddish(rgb) {
   if (!rgb) return false;
   const m = rgb.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
@@ -205,7 +219,7 @@ async function dumpPanel(page) {
 }
 
 async function pageState(page) {
-  return page.evaluate(() => {
+  return evalWithTimeout(page, () => {
     const text = document.body.innerText || '';
     return {
       hasPw: !!document.querySelector('input[type="password"]'),
@@ -214,7 +228,7 @@ async function pageState(page) {
       challenge: /performing security verification|verify you are human/i.test(text),
       url: location.href,
     };
-  });
+  }, 30000, 'pageState');
 }
 
 async function waitForDashboard(page, secs, label) {
@@ -226,7 +240,7 @@ async function waitForDashboard(page, secs, label) {
     await sleep(T.dashboardPollMs);
   }
   const st = await pageState(page);
-  const snippet = await page.evaluate(() => (document.body.innerText || '').slice(0, 300).replace(/\s+/g, ' '));
+  const snippet = await evalWithTimeout(page, () => (document.body.innerText || '').slice(0, 300).replace(/\s+/g, ' '), 30000, 'pageState');
   log(`${label}: timed out (hasPw=${st.hasPw}, hasNotif=${st.hasNotif}, hasNav=${st.hasNav}, url=${st.url}) page: "${snippet}"`);
   return false;
 }
@@ -335,8 +349,7 @@ async function sendOpener(page, item) {
   return false;
 }
 
-async function main() {
-  log(`starting watcher (DRY_RUN=${DRY_RUN}, POLL_MS=${POLL_MS}, PROXY=${PROXY || 'none'})`);
+async function launchBrowser() {
   const args = [...CONFIG.browser.args];
   if (PROXY) args.push('--proxy-server=' + PROXY);
   const browser = await puppeteer.launch({
@@ -345,7 +358,6 @@ async function main() {
     userDataDir: PROFILE_DIR,
     protocolTimeout: 600000,
     args,
-    protocolTimeout: 600000,
   });
   // A crash leaves the browser orphaned, and the next launch restores its
   // tabs — attaching to a stale tab can wedge every evaluate until the
@@ -357,8 +369,29 @@ async function main() {
     await p.close().catch(() => {});
   }
   await page.setViewport(CONFIG.browser.viewport);
+  return { browser, page };
+}
 
-  await ensureLoggedIn(page);
+async function main() {
+  log(`starting watcher (DRY_RUN=${DRY_RUN}, POLL_MS=${POLL_MS}, PROXY=${PROXY || 'none'})`);
+  let { browser, page } = await launchBrowser();
+
+  // Login can wedge on a stuck evaluate (see evalWithTimeout): retry on a
+  // fresh browser instead of dying — a wedged renderer never recovers,
+  // and the old failure mode burned 10 min per crash loop. After 3
+  // failed attempts the FATAL exit lets PM2 restart cleanly.
+  let loggedIn = false;
+  for (let attempt = 1; attempt <= 3 && !loggedIn; attempt++) {
+    try {
+      await ensureLoggedIn(page);
+      loggedIn = true;
+    } catch (e) {
+      log(`login attempt ${attempt}/3 failed:`, e.message);
+      if (attempt === 3) throw e;
+      await Promise.race([browser.close(), sleep(15000)]).catch(() => {});
+      ({ browser, page } = await launchBrowser());
+    }
+  }
   await dumpPanel(page);
 
   const known = new Map(); // key -> { firstSeen, kind }
