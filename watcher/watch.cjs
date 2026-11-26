@@ -347,7 +347,15 @@ async function main() {
     args,
     protocolTimeout: 600000,
   });
-  const page = (await browser.pages())[0] || (await browser.newPage());
+  // A crash leaves the browser orphaned, and the next launch restores its
+  // tabs — attaching to a stale tab can wedge every evaluate until the
+  // 10-min protocolTimeout (watcher crash loop, 2026-11-26: login never
+  // completed, FATAL every 10 min). Always start on one brand-new tab and
+  // close the rest, so a restart never inherits a wedged tab.
+  const page = await browser.newPage();
+  for (const p of (await browser.pages()).filter((p) => p !== page)) {
+    await p.close().catch(() => {});
+  }
   await page.setViewport(CONFIG.browser.viewport);
 
   await ensureLoggedIn(page);

@@ -569,11 +569,15 @@ async function sendLettersToAllChats(page, chats, maxRetries = config.maxRetries
         ]
     });
 
-    // Reuse the first tab and close any stale ones from earlier launches,
-    // so tabs never pile up. Always exactly one tab.
-    const pages = await browser.pages();
-    for (const p of pages.slice(1)) await p.close().catch(() => {});
-    const page = pages[0] || await browser.newPage();
+    // A crash leaves the browser orphaned, and the next launch restores its
+    // tabs — attaching to a stale tab can wedge every evaluate until the
+    // 10-min protocolTimeout (watcher crash loop, 2026-11-26). Always start
+    // on one brand-new tab and close the rest, so a restart never inherits
+    // a wedged tab. Always exactly one tab.
+    const page = await browser.newPage();
+    for (const p of (await browser.pages()).filter((p) => p !== page)) {
+      await p.close().catch(() => {});
+    }
     if (pages.length > 1) console.log(`📑 Closed ${pages.length - 1} stale tab(s), reusing one tab.`);
 
     page.on('requestfailed', request => {
