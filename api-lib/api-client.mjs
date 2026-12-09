@@ -25,8 +25,11 @@ export function loadCreds() {
 }
 
 function curl(args) {
+  // CURL_BIN env overrides the curl binary (Azure uses /opt/curl-8.14/bin/curl;
+  // system curl there is 8.5.0/OpenSSL 3.0.13, whose TLS fingerprint Cloudflare blocks).
+  const bin = process.env.CURL_BIN || "curl";
   return new Promise((resolve, reject) => {
-    execFile("curl", args, { maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
+    execFile(bin, args, { maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
       if (err) return reject(new Error("curl failed: " + (stderr || err.message)));
       resolve(stdout);
     });
@@ -48,6 +51,10 @@ export async function apiCall(method, path, body = null) {
     "-H", "Cookie: cf_clearance=" + c.cf_clearance,
     "-w", "\n%{http_code}",
   ];
+  // Proxy support: set PROXY env (e.g. socks5://127.0.0.1:1080) to route via a
+  // residential exit. Empty / "none" / "direct" = direct (nagato default).
+  const proxy = process.env.PROXY;
+  if (proxy && proxy !== "none" && proxy !== "direct") args.push("--proxy", proxy);
   if (body !== null) args.push("-d", JSON.stringify(body));
   const out = await curl(args);
   const lastNl = out.lastIndexOf("\n");
