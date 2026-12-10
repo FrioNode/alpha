@@ -53,7 +53,7 @@ import { apiPost, apiGet, tokenExpiringSoon } from "../api-lib/api-client.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const POLL_MS = 20000; // same as the browser watcher
 const RESEND_WINDOW_MS = 10 * 60 * 1000;
-const LOAD_PAGES = 5; // CHANCE list, like the chance bot
+const LOAD_PAGES = 10; // CHANCE list, like the chance bot
 const SEEN_FILE = path.join(__dirname, "seen-flags.json");
 const SENT_FILE = path.join(__dirname, "sent-openers.json");
 const EVENTS_FILE = path.join(__dirname, "events.jsonl");
@@ -115,7 +115,7 @@ function inShift() {
 async function fetchChats() {
   const all = new Map();
   for (let page = 1; page <= LOAD_PAGES; page++) {
-    const body = { user_id: "", chat_uid: false, page, freeze: true, limits: null, ONLINE_STATUS: 1, SEARCH: "", CHAT_TYPE: "CHANCE", showHidden: 0, blockedByWoman: 0, blockedByMan: 0 };
+    const body = { user_id: "", chat_uid: false, page, freeze: true, limits: null, ONLINE_STATUS: 0, SEARCH: "", CHAT_TYPE: "CHANCE", showHidden: 0, blockedByWoman: 0, blockedByMan: 0 };
     const res = await apiPost("/chatList/chatListByUserID", body);
     const rows = Array.isArray(res.response) ? res.response : [];
     for (const r of rows) if (!all.has(r.chat_uid)) all.set(r.chat_uid, r);
@@ -224,7 +224,10 @@ async function runPoll() {
     const prev = seenFlags[c.chat_uid];
     const cur = { wink: c.wink === 1 ? 1 : 0, male_like: c.male_like === 1 ? 1 : 0, updated_at: c.updated_at || null };
     if (!prev) {
-      // New row (or first run): record it, do NOT treat as an event.
+      // New row: on the seeding poll, record it only. After seeding, a newly
+      // appearing liked row is a brand-new like — send an opener for it.
+      if (!seededNow && cur.male_like === 1) events.push({ chat: c, kind: "like" });
+      else if (!seededNow && cur.wink === 1) events.push({ chat: c, kind: "wink" });
       seenFlags[c.chat_uid] = cur;
       continue;
     }
@@ -278,7 +281,7 @@ async function runPoll() {
   }
   if (Object.keys(seenFlags).length === 0) seededNow = true;
   log("API WATCHER (no browser for the work; curl transport)");
-  log(`Settings: pollMs=${POLL_MS}, lists=CHANCE/ONLINE_STATUS=1, openers like=${LIKE_OPENERS.length} view=${VIEW_OPENERS.length}, sendLimit=${SEND_LIMIT === Infinity ? "none" : SEND_LIMIT}`);
+  log(`Settings: pollMs=${POLL_MS}, lists=CHANCE/ONLINE_STATUS=0, openers like=${LIKE_OPENERS.length} view=${VIEW_OPENERS.length}, sendLimit=${SEND_LIMIT === Infinity ? "none" : SEND_LIMIT}`);
   let polls = 0;
   for (;;) {
     polls++;
