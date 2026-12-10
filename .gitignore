@@ -27,3 +27,11 @@ node_modules/
 
 # OS
 .DS_Store
+
+# API probe captures + creds — never commit (live session material)
+api-creds.json
+api-capture*.json
+api-capture-profile/
+api-capture*.mjs
+api-probe-*.mjs
+api-watcher/seen-flags.json
