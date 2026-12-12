@@ -1,4 +1,142 @@
 {
+  "shared": {
+    "baseUrl": "https://alpha.date",
+    "browser": {
+      "args": [
+        "--no-first-run",
+        "--no-default-browser-check"
+      ],
+      "headless": false,
+      "path": "/usr/bin/brave-browser"
+    },
+    "delays": {
+      "afterReload": 2000
+    },
+    "envFile": "alpha.env",
+    "proxy": "",
+    "shift": {
+      "endHour": 24,
+      "startHour": 16,
+      "timezone": "Africa/Nairobi"
+    },
+    "timeouts": {
+      "navigation": 60000,
+      "reload": 15000,
+      "selector": 10000,
+      "send": 20000,
+      "waitFor": 15000
+    },
+    "tunnel": {
+      "host": "YOUR_TUNNEL_HOST",
+      "localPort": 1080,
+      "port": 2222,
+      "reconnectDelaySec": 5,
+      "serverAliveCountMax": 3,
+      "serverAliveInterval": 30,
+      "user": "YOUR_TUNNEL_USER"
+    },
+    "typing": {
+      "clickPause": {
+        "max": 400,
+        "min": 150
+      },
+      "mouseMoveSteps": 8,
+      "sentencePause": {
+        "max": 900,
+        "min": 400
+      }
+    },
+    "zoom": 0.65
+  },
+  "letter": {
+    "chatsPerRound": 8,
+    "delays": {
+      "afterChanceNav": 4000,
+      "afterChatCheck": 4000,
+      "afterChatNav": 8000,
+      "afterClick": 200,
+      "afterEmail": {
+        "max": 1200,
+        "min": 500
+      },
+      "afterLoadMore": 5000,
+      "afterLoginPageLoad": 3000,
+      "afterPassword": {
+        "max": 1500,
+        "min": 800
+      },
+      "afterRecoveryReload": 3000,
+      "afterScroll": 200,
+      "afterSendClick": 1000,
+      "beforeExtract": 9000,
+      "beforeSendClick": 400,
+      "betweenLetters": {
+        "max": 20000,
+        "min": 10000
+      },
+      "betweenLettersExtended": {
+        "max": 40000,
+        "min": 30000
+      },
+      "betweenRounds": {
+        "max": 30000,
+        "min": 20000
+      },
+      "chanceRetry": 15000,
+      "failurePause": 50000,
+      "filterRetry": 15000,
+      "noChatsRetry": 40000,
+      "noEligibleRetry": 60000,
+      "notOnChatPageRetry": {
+        "max": 8000,
+        "min": 5000
+      },
+      "retryBackoff": {
+        "base": 5000,
+        "factor": 1.5,
+        "max": 15000
+      }
+    },
+    "failureThreshold": 3,
+    "letterFile": "collect.js",
+    "loadMore": 2,
+    "logPreviewRows": 5,
+    "maxRetries": 3,
+    "minMinutesSinceLast": 6,
+    "paths": {
+      "chance": "/chance",
+      "letter": "/letter"
+    },
+    "profileDir": "BraveAutomation",
+    "queueStateFile": "queue-state.json",
+    "timeouts": {
+      "filterButton": 30000,
+      "filterWait": 60000,
+      "lettersLimit": 5000,
+      "loginWait": 60000,
+      "reload": 30000
+    },
+    "typing": {
+      "keystroke": {
+        "max": 130,
+        "min": 50
+      },
+      "settle": {
+        "max": 1200,
+        "min": 500
+      },
+      "thinkingPause": {
+        "max": 1500,
+        "min": 600
+      },
+      "thinkingPauseChance": 0.02,
+      "wordPause": {
+        "max": 400,
+        "min": 150
+      },
+      "wordPauseChance": 0.25
+    }
+  },
   "chance": {
     "chatsPerRound": 5,
     "delays": {
@@ -95,184 +233,46 @@
     },
     "windows": [
       {
+        "start": 16,
         "end": 17,
-        "label": "16:00-17:00",
-        "start": 16
+        "label": "16:00-17:00"
       },
       {
+        "start": 17,
         "end": 18,
-        "label": "17:00-18:00",
-        "start": 17
+        "label": "17:00-18:00"
       },
       {
+        "start": 18,
         "end": 19,
-        "label": "18:00-19:00",
-        "start": 18
+        "label": "18:00-19:00"
       },
       {
+        "start": 19,
         "end": 20,
-        "label": "19:00-20:00",
-        "start": 19
+        "label": "19:00-20:00"
       },
       {
+        "start": 20,
         "end": 21,
-        "label": "20:00-21:00",
-        "start": 20
+        "label": "20:00-21:00"
       },
       {
+        "start": 21,
         "end": 22,
-        "label": "21:00-22:00",
-        "start": 21
+        "label": "21:00-22:00"
       },
       {
+        "start": 22,
         "end": 23,
-        "label": "22:00-23:00",
-        "start": 22
+        "label": "22:00-23:00"
       },
       {
+        "start": 23,
         "end": 24,
-        "label": "23:00-24:00",
-        "start": 23
+        "label": "23:00-24:00"
       }
     ]
-  },
-  "letter": {
-    "chatsPerRound": 8,
-    "delays": {
-      "afterChanceNav": 4000,
-      "afterChatCheck": 4000,
-      "afterChatNav": 8000,
-      "afterClick": 200,
-      "afterEmail": {
-        "max": 1200,
-        "min": 500
-      },
-      "afterLoadMore": 5000,
-      "afterLoginPageLoad": 3000,
-      "afterPassword": {
-        "max": 1500,
-        "min": 800
-      },
-      "afterRecoveryReload": 3000,
-      "afterScroll": 200,
-      "afterSendClick": 1000,
-      "beforeExtract": 9000,
-      "beforeSendClick": 400,
-      "betweenLetters": {
-        "max": 20000,
-        "min": 10000
-      },
-      "betweenLettersExtended": {
-        "max": 40000,
-        "min": 30000
-      },
-      "betweenRounds": {
-        "max": 30000,
-        "min": 20000
-      },
-      "chanceRetry": 15000,
-      "failurePause": 50000,
-      "filterRetry": 15000,
-      "noChatsRetry": 40000,
-      "noEligibleRetry": 60000,
-      "notOnChatPageRetry": {
-        "max": 8000,
-        "min": 5000
-      },
-      "retryBackoff": {
-        "base": 5000,
-        "factor": 1.5,
-        "max": 15000
-      }
-    },
-    "failureThreshold": 3,
-    "letterFile": "collect.js",
-    "loadMore": 2,
-    "logPreviewRows": 5,
-    "maxRetries": 3,
-    "minMinutesSinceLast": 6,
-    "paths": {
-      "chance": "/chance",
-      "letter": "/letter"
-    },
-    "profileDir": "BraveAutomation",
-    "queueStateFile": "queue-state.json",
-    "timeouts": {
-      "filterButton": 30000,
-      "filterWait": 60000,
-      "lettersLimit": 5000,
-      "loginWait": 60000,
-      "reload": 30000
-    },
-    "typing": {
-      "keystroke": {
-        "max": 130,
-        "min": 50
-      },
-      "settle": {
-        "max": 1200,
-        "min": 500
-      },
-      "thinkingPause": {
-        "max": 1500,
-        "min": 600
-      },
-      "thinkingPauseChance": 0.02,
-      "wordPause": {
-        "max": 400,
-        "min": 150
-      },
-      "wordPauseChance": 0.25
-    }
-  },
-  "shared": {
-    "baseUrl": "https://alpha.date",
-    "browser": {
-      "args": [
-        "--no-first-run",
-        "--no-default-browser-check"
-      ],
-      "headless": false,
-      "path": "/usr/bin/brave-browser"
-    },
-    "delays": {
-      "afterReload": 2000
-    },
-    "envFile": "alpha.env",
-    "proxy": "",
-    "shift": {
-      "endHour": 24,
-      "startHour": 16,
-      "timezone": "Africa/Nairobi"
-    },
-    "timeouts": {
-      "navigation": 60000,
-      "reload": 15000,
-      "selector": 10000,
-      "send": 20000,
-      "waitFor": 15000
-    },
-    "tunnel": {
-      "host": "YOUR_TUNNEL_HOST",
-      "localPort": 1080,
-      "port": 2222,
-      "reconnectDelaySec": 5,
-      "serverAliveCountMax": 3,
-      "serverAliveInterval": 30,
-      "user": "YOUR_TUNNEL_USER"
-    },
-    "typing": {
-      "clickPause": {
-        "max": 400,
-        "min": 150
-      },
-      "mouseMoveSteps": 8,
-      "sentencePause": {
-        "max": 900,
-        "min": 400
-      }
-    },
-    "zoom": 0.65
   },
   "watcher": {
     "browser": {
@@ -301,18 +301,18 @@
     },
     "openers": {
       "like": [
-        "aww {name} \u2764 you liked my profile... you made me smile, how are you doing today?",
-        "heyy {name} \u2764 i saw your like... what caught your eye baby?",
-        "hi sweetie \u2764 thanks for the like... so tell me, what are you up to right now?",
-        "ohh {name} \u2764 you liked me... i like you too, how is your day going?",
-        "heyyy \u2764 a like from you... i was just thinking how cute your profile is, what are you doing today?"
+        "aww {name} ❤ you liked my profile... you made me smile, how are you doing today?",
+        "heyy {name} ❤ i saw your like... what caught your eye baby?",
+        "hi sweetie ❤ thanks for the like... so tell me, what are you up to right now?",
+        "ohh {name} ❤ you liked me... i like you too, how is your day going?",
+        "heyyy ❤ a like from you... i was just thinking how cute your profile is, what are you doing today?"
       ],
       "view": [
-        "hi {name} \u2764 i saw you stopped by my profile... did you like what you saw?",
-        "heyy \u2764 you were just looking at my profile... come say hi properly, how are you?",
-        "hi baby \u2764 i noticed you checking me out... what are you up to today?",
-        "oh hey {name} \u2764 caught you looking... \ud83d\ude04 how is your day going?",
-        "heyyy {name} \u2764 saw you passed by... dont be shy, talk to me, how are you doing?"
+        "hi {name} ❤ i saw you stopped by my profile... did you like what you saw?",
+        "heyy ❤ you were just looking at my profile... come say hi properly, how are you?",
+        "hi baby ❤ i noticed you checking me out... what are you up to today?",
+        "oh hey {name} ❤ caught you looking... 😄 how is your day going?",
+        "heyyy {name} ❤ saw you passed by... dont be shy, talk to me, how are you doing?"
       ]
     },
     "pollMs": 20000,
