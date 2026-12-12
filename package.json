@@ -1,12 +1,26 @@
 {
-  "name": "alpha",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
   "dependencies": {
     "dotenv": "^16.4.5",
     "puppeteer-core": "^25.17.0",
     "puppeteer-extra": "^3.3.2",
     "puppeteer-extra-plugin-stealth": "^2.11.2"
-  }
+  },
+  "name": "alpha",
+  "private": true,
+  "scripts": {
+    "bots": "pm2 start api-letter api-chance api-watcher watcher",
+    "chance": "pm2 start api-chance",
+    "letter": "pm2 start api-letter",
+    "liker": "pm2 start api-watcher",
+    "offline": "node scripts/set-online.mjs --off",
+    "online": "node scripts/set-online.mjs",
+    "refresh": "xvfb-run -a node api-lib/auth-refresh.mjs",
+    "sender": "DRY_RUN=0 node api-sender-bot/api-sender.mjs",
+    "sender:dry": "DRY_RUN=1 node api-sender-bot/api-sender.mjs",
+    "shift": "pnpm run online && pnpm run bots && pnpm run sender",
+    "stop": "pm2 stop api-letter api-chance api-watcher watcher",
+    "watcher": "pm2 start watcher"
+  },
+  "type": "module",
+  "version": "1.0.0"
 }

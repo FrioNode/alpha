@@ -35,3 +35,6 @@ api-capture-profile/
 api-capture*.mjs
 api-probe-*.mjs
 api-watcher/seen-flags.json
+
+# sender bot runtime
+api-sender-bot/state.json
