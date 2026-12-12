@@ -21,7 +21,7 @@ const CONFIG = loadConfig(__dirname);
 const T = CONFIG.timeouts;
 const POLL_MS = process.env.POLL_MS ? parseInt(process.env.POLL_MS, 10) : CONFIG.pollMs;
 const DRY_RUN = process.env.DRY_RUN !== undefined ? process.env.DRY_RUN.toLowerCase() !== 'false' : CONFIG.dryRun;
-const BROWSER_PATH = process.env.BROWSER_PATH || CONFIG.browser.path;
+const BROWSER_PATH = require('../lib/browser-path.cjs').resolveBrowserPath(CONFIG.browser.path);
 const HEADLESS = process.env.HEADLESS !== undefined ? process.env.HEADLESS === 'true' : CONFIG.browser.headless;
 const PROXY = resolveProxy(process.env.PROXY, CONFIG.proxy);
 const RESEND_WINDOW_MS = CONFIG.resendWindowMin * 60 * 1000; // don't send a 2nd opener to the same man within the window — the site can emit two "View profile" rows for one visit (mordab b, 2026-11-16), and the 2nd must not retry as a phantom failure

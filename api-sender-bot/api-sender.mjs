@@ -4,14 +4,14 @@
 // profile is online with no active sender, start its saved template(s)
 // via POST /sender/startStopSenders.
 // Male profiles are NOT skipped: their templates target women, unlike the
-// letter/chance/watcher bots. DRY_RUN=1 (default) logs actions only.
+// letter/chance/watcher bots. --dry (or DRY_RUN=1) logs actions only.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { apiGet, apiPost, tokenExpiringSoon } from "../api-lib/api-client.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DRY_RUN = process.env.DRY_RUN !== "0";
+const DRY_RUN = process.argv.includes("--dry") || process.env.DRY_RUN === "1";
 const POLL_MS = Number(process.env.POLL_MS || 300000);
 const MAIL_TYPE = process.env.MAIL_TYPE || "chat";
 const TEMPLATES = JSON.parse(fs.readFileSync(path.join(__dirname, "templates.json"), "utf8"));

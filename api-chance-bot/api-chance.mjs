@@ -19,6 +19,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { apiPost, apiGet, tokenExpiringSoon } from "../api-lib/api-client.mjs";
+import { SHIFT, shiftWindows, currentWindowIndex, nowInShiftZone } from "../api-lib/shift-config.mjs";
 import messages from "../chance-bot/messages.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -28,20 +29,10 @@ const LOAD_PAGES = 5; // page 1 + 4 extra (browser bot does loadMore=4)
 const BETWEEN_MESSAGES_MS = [10000, 20000];
 const BETWEEN_ROUNDS_MS = [30000, 40000];
 const SENT_STATE_FILE = path.join(__dirname, "sent-state.json");
-// Shift hours live in config.json (shared.shift) so other operators on
-// different hours only edit config. Defaults: 16:00-24:00 Africa/Nairobi.
-const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf8"));
-const SHIFT = { timezone: "Africa/Nairobi", startHour: 16, endHour: 24, ...(CONFIG.shared?.shift || {}) };
+// Shift hours/timezone: alpha.env TIMEZONE/SHIFT_START/SHIFT_END
+// (see api-lib/shift-config.mjs). Windows are hourly across the shift.
 const TIMEZONE = SHIFT.timezone;
-const WINDOWS = (() => {
-  const span = (SHIFT.endHour - SHIFT.startHour + 24) % 24 || 24;
-  return Array.from({ length: span }, (_, i) => {
-    const start = (SHIFT.startHour + i) % 24;
-    const end = start + 1;
-    const fmt = (h) => `${String(h % 24).padStart(2, "0")}:00`;
-    return { start, end, label: `${fmt(start)}-${end === 24 ? "24:00" : fmt(end)}` };
-  });
-})();
+const WINDOWS = shiftWindows();
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -54,13 +45,8 @@ const SEND_LIMIT = limitIdx >= 0 ? parseInt(argv[limitIdx + 1], 10) : Infinity;
 
 // ---- Sent state (persistent, per-window, no repeats) — same as chance.js ----
 const WINDOW_KEYS = WINDOWS.map((_, i) => String(i));
-function todayEAT() { return new Date().toLocaleDateString("en-CA", { timeZone: TIMEZONE }); }
-function eatHour() { return parseInt(new Date().toLocaleString("en-US", { timeZone: TIMEZONE, hour: "numeric", hour12: false }), 10) % 24; }
-function currentWindow() {
-  const h = eatHour();
-  const idx = WINDOWS.findIndex(w => h >= w.start && h < w.end);
-  return idx === -1 ? 0 : idx;
-}
+function todayEAT() { return nowInShiftZone().date; }
+function currentWindow() { return currentWindowIndex(WINDOWS); }
 let sentState = { shiftDate: todayEAT(), windows: Object.fromEntries(WINDOW_KEYS.map(k => [k, []])) };
 try {
   const parsed = JSON.parse(fs.readFileSync(SENT_STATE_FILE, "utf8"));

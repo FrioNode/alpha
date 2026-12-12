@@ -66,15 +66,40 @@ ALPHA_PASSWORD="your-password"
 For the second account, copy the folder to `~/x/alpha2` and put that
 account's login in its `alpha.env`.
 
-**Shift hours are config, not code.** In `config.json`:
+**Shift hours are env config, not code.** Copy `alpha.env.example` to
+`alpha.env` and set your own timezone + local shift times:
 
-```json
-"shift": { "timezone": "Africa/Nairobi", "startHour": 16, "endHour": 24 }
+```bash
+TIMEZONE=Africa/Nairobi
+SHIFT_START=16:00
+SHIFT_END=24:00
 ```
 
-Chance sending windows and the liker's shift guard read this. Different
-hours or timezone = edit those three values (endHour can wrap past
-midnight, e.g. start 22, end 6). Restart the bots after changing it.
+The team runs 3 shifts a day at the same absolute times from different
+countries, so each operator converts once. For the 16:00–24:00 EAT shift:
+
+| Country | TIMEZONE | SHIFT_START | SHIFT_END |
+|---|---|---|---|
+| Kenya | `Africa/Nairobi` | 16:00 | 24:00 |
+| Nigeria | `Africa/Lagos` | 14:00 | 22:00 |
+| India | `Asia/Kolkata` | 18:30 | 02:30 |
+| Ukraine | `Europe/Kyiv` | 15:00 | 23:00 |
+
+(Other shifts: add/subtract 8 hours. Ukraine: 16:00–24:00 in summer
+daylight time. Minutes matter — India's half-hour offset is exactly why
+times are HH:MM, and SHIFT_END can wrap past midnight.)
+
+Chance sending windows and the liker's shift guard read these. Timezone
+handling uses Node's built-in Intl IANA database — no extra package.
+Restart the bots after changing them. `config.json` `shared.shift` still
+works as a fallback; env wins.
+
+**Windows / macOS:** supported. The browser is auto-detected
+(Brave/Chrome standard install paths per OS) — set `BROWSER_PATH` in
+`alpha.env` only if yours is unusual. `pnpm run refresh` handles Xvfb on
+headless Linux and runs directly on Windows/macOS. Fresh machine:
+`pnpm install`, fill `alpha.env`, then `pnpm run setup` once to create
+the PM2 definitions. Windows 10+ ships curl, which the API client needs.
 
 ---
 

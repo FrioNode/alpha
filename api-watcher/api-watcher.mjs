@@ -30,8 +30,8 @@
 // Only flips seen on later polls trigger openers. Never skip this.
 //
 // Rules (same as the browser watcher, which keeps running — do NOT stop it):
-//   - Runs ONLY during the shift (config.json shared.shift, default
-//     16:00-24:00 Africa/Nairobi), exact boundaries.
+//   - Runs ONLY during the shift (alpha.env TIMEZONE/SHIFT_START/
+//     SHIFT_END, default 16:00-24:00 Africa/Nairobi), exact boundaries.
 //     Outside the shift the loop sleeps; it does not exit.
 //   - Targets: NEW / non-paying men who liked or winked. Blue users
 //     ("please write him" suggestions) are panel-only items with no API
@@ -50,6 +50,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { apiPost, apiGet, tokenExpiringSoon } from "../api-lib/api-client.mjs";
+import { SHIFT, inShift } from "../api-lib/shift-config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const POLL_MS = 20000; // same as the browser watcher
@@ -105,14 +106,8 @@ function pickOpener(kind, manName, manAge) {
   return pool[idx].replace("{name}", manName);
 }
 
-// ---- Shift guard: hours from config.json shared.shift (exact boundaries) ----
-const SHIFT = { timezone: "Africa/Nairobi", startHour: 16, endHour: 24, ...(CONFIG.shared?.shift || {}) };
-function inShift() {
-  const now = new Date(new Date().toLocaleString("en-US", { timeZone: SHIFT.timezone }));
-  const mins = now.getHours() * 60 + now.getMinutes();
-  const start = SHIFT.startHour * 60, end = SHIFT.endHour * 60;
-  return end > start ? (mins >= start && mins < end) : (mins >= start || mins < end);
-}
+// ---- Shift guard: alpha.env TIMEZONE/SHIFT_START/SHIFT_END ----
+// (see api-lib/shift-config.mjs; inShift imported from there)
 
 // ---- API helpers (same shapes as api-letter-bot) ----
 async function fetchChats() {
@@ -289,7 +284,7 @@ async function runPoll() {
   for (;;) {
     polls++;
     if (!inShift()) {
-      if (polls % 30 === 1) log(`Outside shift (${SHIFT.startHour}:00-${SHIFT.endHour}:00 ${SHIFT.timezone}), sleeping...`);
+      if (polls % 30 === 1) log(`Outside shift (${SHIFT.label}), sleeping...`);
       await sleep(60000);
       if (ONCE) break;
       continue;

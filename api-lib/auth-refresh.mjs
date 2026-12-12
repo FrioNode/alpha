@@ -21,10 +21,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, "..", "alpha.env") });
 const EMAIL = process.env.ALPHA_EMAIL;
 const PASSWORD = process.env.ALPHA_PASSWORD;
-const BROWSER_PATH = process.env.BROWSER_PATH || "/usr/bin/brave-browser";
+import { createRequire } from "module";
+const { resolveBrowserPath } = createRequire(import.meta.url)("../lib/browser-path.cjs");
+const BROWSER_PATH = resolveBrowserPath();
 const OUT = path.join(__dirname, "..", "api-creds.json");
 const ACCOUNT_DIR = path.basename(path.join(__dirname, ".."));
-const PROFILE = process.env.ALPHA_PROFILE || (ACCOUNT_DIR === "alpha2" ? "/tmp/alpha2-api-probe" : "/tmp/alpha-api-probe");
+import os from "os";
+const PROFILE = process.env.ALPHA_PROFILE || path.join(os.tmpdir(), ACCOUNT_DIR === "alpha2" ? "alpha2-api-probe" : "alpha-api-probe");
 
 async function loginIfNeeded(page) {
   const loginForm = await page.$('[data-testid="login-form"]');

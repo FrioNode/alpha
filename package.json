@@ -14,12 +14,13 @@
     "liker": "pm2 start api-watcher",
     "offline": "node scripts/set-online.mjs --off",
     "online": "node scripts/set-online.mjs",
-    "refresh": "xvfb-run -a node api-lib/auth-refresh.mjs",
-    "sender": "DRY_RUN=0 node api-sender-bot/api-sender.mjs",
-    "sender:dry": "DRY_RUN=1 node api-sender-bot/api-sender.mjs",
+    "refresh": "node scripts/refresh.mjs",
+    "sender": "node api-sender-bot/api-sender.mjs",
+    "sender:dry": "node api-sender-bot/api-sender.mjs --dry",
     "shift": "pnpm run online && pnpm run bots && pnpm run sender",
     "stop": "pm2 stop api-letter api-chance api-watcher watcher",
-    "watcher": "pm2 start watcher"
+    "watcher": "pm2 start watcher",
+    "setup": "pm2 start ecosystem.config.cjs"
   },
   "type": "module",
   "version": "1.0.0"
