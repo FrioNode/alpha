@@ -1,6 +1,9 @@
 # alpha — alpha.date operator bots
 
-Bots for the alpha.date operator shift (**16:00–00:00 EAT**). Private repo —
+Bots for the alpha.date operator shift. **Nothing here is tied to a
+specific shift time** — wherever it says "shift start" or "shift end",
+use your own hours. (The cron table in Step 5 is one example setup for a
+16:00–00:00 EAT shift; move the times to match yours.) Private repo —
 not open source, do not publish.
 
 This is the only doc. Follow the steps **in order** and you will not get
@@ -87,7 +90,9 @@ token expires: 2026-12-12T22:20:08.000Z
 ```
 
 **Check two things:** the `account:` line is the account you expect, and
-`token expires` is after midnight EAT (times shown are UTC; add 3 hours).
+`token expires` is after your shift ends (times shown are UTC — convert
+to your timezone). The token lasts ~9 hours, so refresh shortly before
+the shift, not hours ahead.
 If the browser profile was logged into the *other* account, the script
 detects the mismatch, wipes the session, and logs in fresh — it will never
 write the wrong account's token.
@@ -96,10 +101,10 @@ Rules that matter:
 
 - **Bots cache the token when they start.** If you refresh while bots are
   running, restart the bots or they keep using the old token.
-- Cron does this for you daily: alpha **15:42**, alpha2 **15:45** EAT
-  (`scripts/refresh-token.sh`, 3 retries). A safety copy also runs on the
-  Chromebook (penguin) at 15:38 and pushes fresh creds to nagato, so a
-  power cut at home does not kill authentication.
+- Cron can do this for you: schedule `scripts/refresh-token.sh` ~15
+  minutes before shift start (3 retries built in). A safety copy on a
+  second machine, a few minutes earlier, pushing fresh creds to the main
+  host means a power cut does not kill authentication.
 - Token expired mid-shift (bots logging 401/403)? Run `pnpm run refresh`,
   then `pnpm run stop && pnpm run bots`.
 
@@ -176,17 +181,18 @@ cd ~/x/alpha2 && pnpm run shift
 ```
 
 `shift` = `online` → `bots` → `sender`, in that order. (Authentication is
-Step 1 — cron handles it at 15:42/15:45, or run `pnpm run refresh` first
-if you are starting by hand.)
+Step 1 — cron handles it before the shift, or run `pnpm run refresh`
+first if you are starting by hand.)
 
-Daily automation already on nagato (EAT):
+Example daily automation for a 16:00–00:00 EAT shift — shift every time
+by the same offset for different hours:
 
-| Time | What |
+| When | What |
 |---|---|
-| 15:38 | Penguin safety token refresh (both accounts, pushed to nagato) |
-| 15:42 / 15:45 | Token refresh alpha / alpha2 |
-| 16:00 | `scripts/start-bots-shift.sh` starts the bots |
-| 00:00 + 00:05 | `scripts/stop-bots-midnight.sh` stops them |
+| ~25 min before shift | Safety token refresh on second machine (both accounts) |
+| ~15 min before shift | Token refresh alpha, then alpha2 a few minutes later |
+| Shift start | `scripts/start-bots-shift.sh` starts the bots |
+| Shift end (+5 min repeat) | `scripts/stop-bots-midnight.sh` stops them |
 
 ---
 
@@ -225,7 +231,7 @@ cd ~/x/alpha2 && pnpm run stop && pnpm run offline
 pm2 list   # verify: all stopped
 ```
 
-Cron stops the bots at 00:00/00:05, but if you started anything by hand,
+Cron stops the bots at shift end, but if you started anything by hand,
 stop it by hand and verify with `pm2 list`. Stopped means stopped — do
 not leave test runs running.
 
