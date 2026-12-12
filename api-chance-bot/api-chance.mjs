@@ -28,17 +28,20 @@ const LOAD_PAGES = 5; // page 1 + 4 extra (browser bot does loadMore=4)
 const BETWEEN_MESSAGES_MS = [10000, 20000];
 const BETWEEN_ROUNDS_MS = [30000, 40000];
 const SENT_STATE_FILE = path.join(__dirname, "sent-state.json");
-const TIMEZONE = "Africa/Nairobi";
-const WINDOWS = [
-  { start: 16, end: 17, label: "16:00-17:00" },
-  { start: 17, end: 18, label: "17:00-18:00" },
-  { start: 18, end: 19, label: "18:00-19:00" },
-  { start: 19, end: 20, label: "19:00-20:00" },
-  { start: 20, end: 21, label: "20:00-21:00" },
-  { start: 21, end: 22, label: "21:00-22:00" },
-  { start: 22, end: 23, label: "22:00-23:00" },
-  { start: 23, end: 24, label: "23:00-24:00" },
-];
+// Shift hours live in config.json (shared.shift) so other operators on
+// different hours only edit config. Defaults: 16:00-24:00 Africa/Nairobi.
+const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "config.json"), "utf8"));
+const SHIFT = { timezone: "Africa/Nairobi", startHour: 16, endHour: 24, ...(CONFIG.shared?.shift || {}) };
+const TIMEZONE = SHIFT.timezone;
+const WINDOWS = (() => {
+  const span = (SHIFT.endHour - SHIFT.startHour + 24) % 24 || 24;
+  return Array.from({ length: span }, (_, i) => {
+    const start = (SHIFT.startHour + i) % 24;
+    const end = start + 1;
+    const fmt = (h) => `${String(h % 24).padStart(2, "0")}:00`;
+    return { start, end, label: `${fmt(start)}-${end === 24 ? "24:00" : fmt(end)}` };
+  });
+})();
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -77,7 +80,7 @@ function saveSentState() {
 let lastWindowIdx = currentWindow();
 function currentWindowIdx() {
   const w = currentWindow();
-  if (w !== lastWindowIdx) { console.log(`🔄 New sending window (${WINDOWS[w].label} EAT).`); lastWindowIdx = w; }
+  if (w !== lastWindowIdx) { console.log(`🔄 New sending window (${WINDOWS[w].label} ${TIMEZONE}).`); lastWindowIdx = w; }
   if (!Array.isArray(sentState.windows[String(w)])) sentState.windows[String(w)] = [];
   return w;
 }

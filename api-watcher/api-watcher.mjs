@@ -30,7 +30,8 @@
 // Only flips seen on later polls trigger openers. Never skip this.
 //
 // Rules (same as the browser watcher, which keeps running — do NOT stop it):
-//   - Runs ONLY during the shift, 16:00-midnight EAT, exact boundaries.
+//   - Runs ONLY during the shift (config.json shared.shift, default
+//     16:00-24:00 Africa/Nairobi), exact boundaries.
 //     Outside the shift the loop sleeps; it does not exit.
 //   - Targets: NEW / non-paying men who liked or winked. Blue users
 //     ("please write him" suggestions) are panel-only items with no API
@@ -104,11 +105,13 @@ function pickOpener(kind, manName, manAge) {
   return pool[idx].replace("{name}", manName);
 }
 
-// ---- Shift guard: 16:00-midnight EAT, exact boundaries ----
+// ---- Shift guard: hours from config.json shared.shift (exact boundaries) ----
+const SHIFT = { timezone: "Africa/Nairobi", startHour: 16, endHour: 24, ...(CONFIG.shared?.shift || {}) };
 function inShift() {
-  const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Nairobi" }));
+  const now = new Date(new Date().toLocaleString("en-US", { timeZone: SHIFT.timezone }));
   const mins = now.getHours() * 60 + now.getMinutes();
-  return mins >= 16 * 60 && mins < 24 * 60;
+  const start = SHIFT.startHour * 60, end = SHIFT.endHour * 60;
+  return end > start ? (mins >= start && mins < end) : (mins >= start || mins < end);
 }
 
 // ---- API helpers (same shapes as api-letter-bot) ----
@@ -286,7 +289,7 @@ async function runPoll() {
   for (;;) {
     polls++;
     if (!inShift()) {
-      if (polls % 30 === 1) log("Outside shift (16:00-midnight EAT), sleeping...");
+      if (polls % 30 === 1) log(`Outside shift (${SHIFT.startHour}:00-${SHIFT.endHour}:00 ${SHIFT.timezone}), sleeping...`);
       await sleep(60000);
       if (ONCE) break;
       continue;

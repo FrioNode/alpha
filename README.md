@@ -66,6 +66,16 @@ ALPHA_PASSWORD="your-password"
 For the second account, copy the folder to `~/x/alpha2` and put that
 account's login in its `alpha.env`.
 
+**Shift hours are config, not code.** In `config.json`:
+
+```json
+"shift": { "timezone": "Africa/Nairobi", "startHour": 16, "endHour": 24 }
+```
+
+Chance sending windows and the liker's shift guard read this. Different
+hours or timezone = edit those three values (endHour can wrap past
+midnight, e.g. start 22, end 6). Restart the bots after changing it.
+
 ---
 
 ## Step 1 — Authentication (before every shift)
