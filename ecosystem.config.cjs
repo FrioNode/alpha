@@ -4,7 +4,13 @@
 // alpha2 copy uses names with a 2 suffix (api-letter2, watcher2, ...).
 const path = require("path");
 const root = __dirname;
-const app = (name, script) => ({ name, script: path.join(root, script), cwd: root, autorestart: true });
+// windowsHide: no black console windows popping up on Windows.
+// Watcher browser runs headless on Windows (hidden screen); on Linux it
+// stays headed under Xvfb as before.
+const app = (name, script) => ({
+  name, script: path.join(root, script), cwd: root, autorestart: true, windowsHide: true,
+  ...(name.startsWith("watcher") && process.platform === "win32" ? { env: { HEADLESS: "true" } } : {}),
+});
 module.exports = {
   apps: [
     app("api-letter", "api-letter-bot/api-letter.mjs"),

@@ -58,7 +58,7 @@ async function extract(page) {
     args.push(`--proxy-server=${process.env.PROXY}`);
   const browser = await puppeteer.launch({
     executablePath: BROWSER_PATH,
-    headless: false,
+    headless: process.env.HEADLESS === "true" ? "new" : false, // HEADLESS=true hides the login browser window
     userDataDir: PROFILE,
     defaultViewport: null,
     args,

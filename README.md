@@ -100,6 +100,10 @@ works as a fallback; env wins.
 headless Linux and runs directly on Windows/macOS. Fresh machine:
 `pnpm install`, fill `alpha.env`, then `pnpm run setup` once to create
 the PM2 definitions. Windows 10+ ships curl, which the API client needs.
+No black console windows: PM2 apps and curl run with `windowsHide`, and
+the watcher browser is headless on Windows. To hide the login browser
+too, set `HEADLESS=true` in `alpha.env` (if login then fails, remove it
+— some accounts need the visible browser for the captcha check).
 
 ---
 
