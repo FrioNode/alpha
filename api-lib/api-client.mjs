@@ -29,7 +29,8 @@ function curl(args) {
   // system curl there is 8.5.0/OpenSSL 3.0.13, whose TLS fingerprint Cloudflare blocks).
   const bin = process.env.CURL_BIN || "curl";
   return new Promise((resolve, reject) => {
-    execFile(bin, args, { maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
+    // windowsHide: no black console window per API call on Windows.
+    execFile(bin, args, { maxBuffer: 10 * 1024 * 1024, windowsHide: true }, (err, stdout, stderr) => {
       if (err) return reject(new Error("curl failed: " + (stderr || err.message)));
       resolve(stdout);
     });
