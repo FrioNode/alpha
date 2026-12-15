@@ -50,7 +50,7 @@ async function cycle() {
       if (!DRY_RUN) {
         const r = await apiPost("/sender/addInvite", {
           external_id: p.external_id, woman_id: p.id, message_content: text,
-          message_type: "SENT_TEXT", sender_type: MAIL_TYPE, group_id: -1,
+          message_type: "SENT_TEXT", sender_type: MAIL_TYPE, group_id: null,
         });
         log(`${p.name}: addInvite -> ${JSON.stringify(r).slice(0, 160)}`);
         const r2 = await apiGet(`/sender/inviteList?external_id=${p.external_id}&mail_type=${MAIL_TYPE}`);
