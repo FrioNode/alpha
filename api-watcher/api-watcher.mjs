@@ -53,9 +53,9 @@ import { apiPost, apiGet, tokenExpiringSoon } from "../api-lib/api-client.mjs";
 import { SHIFT, inShift } from "../api-lib/shift-config.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const POLL_MS = 20000; // same as the browser watcher
+const POLL_MS = 10000; // same as the browser watcher
 const RESEND_WINDOW_MS = 10 * 60 * 1000;
-const LOAD_PAGES = 10; // CHANCE list, like the chance bot
+const LOAD_PAGES = 30; // CHANCE list, like the chance bot
 const SEEN_FILE = path.join(__dirname, "seen-flags.json");
 const SENT_FILE = path.join(__dirname, "sent-openers.json");
 const EVENTS_FILE = path.join(__dirname, "events.jsonl");
@@ -111,14 +111,20 @@ function pickOpener(kind, manName, manAge) {
 
 // ---- API helpers (same shapes as api-letter-bot) ----
 async function fetchChats() {
+  // Parallel page fetch: sequential paging on slow internet took ~19s for
+  // 10 pages (300 chats) and likes beyond page 10 were never seen.
+  // 30 pages in parallel covers ~900 chats in a few seconds.
+  const pages = await Promise.all(
+    Array.from({ length: LOAD_PAGES }, (_, i) => i + 1).map(async (page) => {
+      const body = { user_id: "", chat_uid: false, page, freeze: true, limits: null, ONLINE_STATUS: 0, SEARCH: "", CHAT_TYPE: "CHANCE", showHidden: 0, blockedByWoman: 0, blockedByMan: 0 };
+      try {
+        const res = await apiPost("/chatList/chatListByUserID", body);
+        return Array.isArray(res.response) ? res.response : [];
+      } catch { return []; }
+    })
+  );
   const all = new Map();
-  for (let page = 1; page <= LOAD_PAGES; page++) {
-    const body = { user_id: "", chat_uid: false, page, freeze: true, limits: null, ONLINE_STATUS: 0, SEARCH: "", CHAT_TYPE: "CHANCE", showHidden: 0, blockedByWoman: 0, blockedByMan: 0 };
-    const res = await apiPost("/chatList/chatListByUserID", body);
-    const rows = Array.isArray(res.response) ? res.response : [];
-    for (const r of rows) if (!all.has(r.chat_uid)) all.set(r.chat_uid, r);
-    if (rows.length === 0) break;
-  }
+  for (const rows of pages) for (const r of rows) if (!all.has(r.chat_uid)) all.set(r.chat_uid, r);
   return [...all.values()];
 }
 async function fetchUserDetails(chatUids) {

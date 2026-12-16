@@ -315,8 +315,8 @@
         "well hello ❤ you were just here looking... what made you stop at my profile {name}?"
       ]
     },
-    "pollMs": 20000,
-    "reloadEveryPolls": 15,
+    "pollMs": 10000,
+    "reloadEveryPolls": 30,
     "resendWindowMin": 10,
     "sentHistoryMax": 10,
     "stateFiles": {
