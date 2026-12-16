@@ -1,13 +1,13 @@
 // ONE const: messages — 90 entries, sweet not erotic
-// RE-ENGAGEMENT set (2026-11-16): the receivers are men we HAD been
-// talking with who suddenly stopped replying. Every message is tied to
-// the emotions world — we miss them, we want them, we crave them,
-// our connection, what happened to us, dont they miss it. No
-// time-specific references (no morning/night/weekend/hours) and no
-// out-of-context life stories — nothing that can read wrong at any hour.
-// 10 clusters x 9: miss you · what happened · dont you miss it ·
-// want/crave · youre amazing · together dreams · our talks ·
-// vulnerability · playful chase · sweet reminders
+// GRATITUDE set (2026-12-16): replaces the re-engagement set
+// (backed up as messages.backup-2026-12-16.js). The context is
+// gratitude and admiration — she is thankful he came into her life,
+// admires who he is, feels lucky and proud, he makes her feel safe,
+// special and truly seen. No miss-you, no what-happened, no
+// time-specific references, nothing that reads wrong at any hour.
+// 10 clusters x 9: thankful you came · admire who you are ·
+// feel lucky · proud of you · safe with you · special and seen ·
+// you inspire me · your kindness · brighter life · gratitude for us
 // Voice rules (from Benson's edits):
 //  - a personal middle line that makes it specific to you two
 //  - emoji bookends: warmth at the start and end, not just one mid-message
@@ -17,106 +17,106 @@
 // Sweet, warm, flirty — no erotic wording or imagery
 
 const messages = [
-  // I miss you / miss us
-  () => `i miss you, i miss your messages popping up and making me smile for no reason 😌 do you ever catch yourself missing me too, even just a little? 💕`,
-  () => `i miss our talks, the way you always knew what to say to make me feel better 🥰 dont you miss the way we used to talk? 💕`,
-  () => `i miss your laugh, honestly its still my favourite sound in the world 😊 do you still laugh like that, or has nobody made you laugh since me? 💕`,
-  () => `i miss the feeling of seeing your name on my screen, my whole day used to light up 😌 do you still think of me when your phone lights up? 💕`,
-  () => `i miss you more than i want to admit, you were the best part of my days 💛 is there still a little piece of me in your thoughts? 🥰`,
-  () => `i miss your voice, the way you say my name still stays with me 😌 would you say it to me again, just once? 💕`,
-  () => `i miss us, the silly jokes, the sweet words, all of it 🥺 do you ever go back and read our old messages like i do? 💕`,
-  () => `i miss having you to talk to, nobody else listens the way you do 😊 do you miss having me to tell everything to? 💕`,
-  () => `i miss your messages waiting for me, they used to make my whole day feel brighter 😊 do you still think of me when you pick up your phone? 💕`,
-  // What happened to us?
-  () => `what happened to us? one day we were talking like nothing could stop us, and then silence 😔 did i do something wrong, or did life just get in the way? 💕`,
-  () => `where did you go? i keep waiting for your name to appear and it never does 🥺 are you okay, is everything alright with you? 💕`,
-  () => `did our connection fade, or are you just busy? i need to know because i still feel it 😌 do you still feel it too? 💕`,
-  () => `why did you stop replying? i replay our last talk in my head and i cant find the reason 😔 was it something i said? 💕`,
-  () => `is the spark gone between us, or is it just hiding under all this silence? 😌 do you still feel even a little of what we had? 💕`,
-  () => `did someone else catch your eye, or did you just need some space? 😊 id rather hear the truth than keep wondering, whats going on? 💕`,
-  () => `are you still there? i feel like im talking to the wind, but i cant let go of us 🥺 will you just tell me youre okay? 💕`,
-  () => `what changed? we were so good together and then everything went quiet 😔 do you want to fix this with me, or is it really over? 💕`,
-  () => `did you forget about me, or do you still carry a little of us with you? 😌 be honest with me, i can take it, do you still care? 💕`,
-  // Dont you miss it?
-  () => `dont you miss our talks? the long ones where time just disappeared and it was only us 😌 dont you want that feeling back? 💕`,
-  () => `dont you miss my messages? i know you used to smile when they came through 🥰 dont you miss the way i make you smile? 💕`,
-  () => `dont you miss the way we laughed together, like nothing else in the world mattered? 😊 dont you want to laugh with me again? 💕`,
-  () => `dont you miss us? the sweetness, the warmth, the way we just got each other 😌 dont you miss feeling that close to someone? 💕`,
-  () => `dont you miss the little things, my silly questions, your sweet answers, all our tiny moments? 🥺 dont you want them back? 💕`,
-  () => `dont you wonder about me sometimes, the way i wonder about you every single day? 😌 dont you want to know how ive been? 💕`,
-  () => `dont you miss the feeling of being wanted, of someone thinking of you all the time? 💛 because i still want you, dont you want me too? 💕`,
-  () => `dont you miss having someone who truly listens, who cares about every word you say? 😊 dont you miss me listening to you? 💕`,
-  () => `dont you miss our connection, that rare thing we had that nobody else could give you? 😌 dont you want to feel it again? 💕`,
-  // I want you / crave you
-  () => `i want you back in my life, your messages, your laugh, your everything 😌 do you want to come back to me? 💕`,
-  () => `i crave your messages, i keep checking my phone hoping your name will appear 🥺 will you make my day and message me? 💕`,
-  () => `i want to hear your voice again, i want to feel close to you the way we used to be 😊 do you want that closeness back too? 💕`,
-  () => `i want you so bad it actually hurts a little, youre all i think about 😌 do you want me even half as much as i want you? 💕`,
-  () => `i crave your attention, your sweet words, the way you made me feel like the only girl in the world 🥰 will you make me feel that way again? 💕`,
-  () => `i want us back, the us that talked about everything and never ran out of words 😊 do you want us back too? 💕`,
-  () => `i want to be the reason you smile again, the way you used to smile because of me 😌 will you let me be that for you? 💕`,
-  () => `i crave the way you talk to me, your lovely tone, your gentle words, all of it 💛 do you still talk to me like that in your head? 💕`,
-  () => `i want you here with me, even just in messages, even just a hello would mean the world 🥺 will you say hello to me? 💕`,
-  // Youre amazing / good guy
-  () => `youre one of the good ones, a good guy with a kind heart, and i dont meet many like you 😌 do you know how rare you are? 💕`,
-  () => `your words always touched me, you have a way of saying things that stays with me for days 🥰 do you know how much your words meant to me? 💕`,
-  () => `youre amazing, the way you talk, the way you listen, the way you care, all of it 😊 do you know how amazing you are to me? 💕`,
-  () => `your lovely tone still plays in my head, you always knew how to calm me down 😌 do you still talk that sweetly, or was it only for me? 💕`,
-  () => `youre so sweet, and i dont say that lightly, you made me feel special in a way nobody else has 🥰 do you still want to make me feel special? 💕`,
-  () => `youre different from everyone else, theres something about you i just cant let go of 😌 do you feel how different we are together? 💕`,
-  () => `youre unforgettable, i tried to move on and your memory just wouldnt leave me 🥺 do you still remember me the way i remember you? 💕`,
-  () => `your laugh, your kindness, your patience, you have everything i ever wanted in a man 😊 do you still want to be that man for me? 💕`,
-  () => `you have the sweetest soul, talking to you felt like sunshine on a cold day 😌 do you still shine like that for someone, or was it only me? 💕`,
-  // Together dreams
-  () => `i would love to be together with you, even just talking like we used to, it would mean everything 😌 do you want to be together with me again? 💕`,
-  () => `i dream about us talking for hours, just you and me and no one else in the world 😌 do you ever dream about us too? 💕`,
-  () => `i picture your smile and i wish i could see it right in front of me 😊 do you wish you could see mine too? 💕`,
-  () => `i would love to share a quiet moment with you, just the two of us, no rush, no noise 😌 would you love that too? 💕`,
-  () => `distance means nothing when the feeling is this real, i feel close to you even far away 💛 do you feel close to me too? 💕`,
-  () => `i want to be near you, to feel your warmth, to hear your laugh up close 🥰 do you want me near you too? 💕`,
-  () => `i imagine us together and it feels so right, like we were meant to find each other 😌 do you feel it was meant to be too? 💕`,
-  () => `i would love to spend all my time talking to you, youre my favourite person to talk to 😊 am i still your favourite too? 💕`,
-  () => `i keep imagining the day we talk again, and my heart skips just thinking about it 🥺 do you think about that day too? 💕`,
-  // Our talks were special
-  () => `our talks were my favourite part of every day, nothing else ever felt that good 😌 were they your favourite too? 💕`,
-  () => `nobody talks to me the way you do, you just get me in a way no one else ever has 🥰 do you still get me? 💕`,
-  () => `talking to you felt like home, safe and warm and exactly where i belong 😊 do you still feel at home with me? 💕`,
-  () => `our connection was real, i know it, i felt it in every message you sent 💛 do you still believe in what we had? 💕`,
-  () => `we had something rare, something most people never find, and i dont want to lose it 🥺 do you want to hold on to it with me? 💕`,
-  () => `you understood me without me even having to explain, thats so rare and so precious 😌 do you still understand me? 💕`,
-  () => `every conversation with you felt like a gift, i treasured every word you sent me 💕 do you treasure our words too? 💕`,
-  () => `you made talking feel easy and beautiful, like the world stopped just for us 😊 do you want the world to stop for us again? 💕`,
-  () => `our good talks, your sweet words, the way you listened, i think about it all the time 😌 do you think about our talks too? 💕`,
-  // Vulnerability / worry
-  () => `ive been worried about you, i hope youre okay and nothing bad happened 🥺 will you just let me know youre alright? 💕`,
-  () => `i keep checking if youre online, hoping ill catch you, hoping youll say hi 😌 do you ever check for me too? 💕`,
-  () => `i re-read our old messages when i miss you, they still make me smile and ache at the same time 🥺 do you ever re-read ours? 💕`,
-  () => `your silence hurts a little, i wont lie, i just want to know youre still there 😔 are you still there for me? 💕`,
-  () => `i dont want to lose you, youre too important to me to just let fade away 🥺 will you stay with me, please? 💕`,
-  () => `im afraid our story ends here, and i cant accept that, we deserve more than silence 😌 do you want our story to go on? 💕`,
-  () => `i feel a little lost without your messages, like a piece of my day is missing 😔 do you feel the missing piece too? 💕`,
-  () => `ive been holding on to hope that youll come back to me, i refuse to give up on us 💛 will you come back to me? 💕`,
-  () => `i get sad when i think of how close we were and how quiet it is now 🥺 do you feel sad about it too, or am i alone in this? 💕`,
-  // Playful chase
-  () => `are you playing hard to get, or did you really forget about me? 😂 because im still here, waiting for you, arent you going to say hi? 💕`,
-  () => `did you forget me already? after everything we shared, i refuse to believe it 😊 do you still remember my name at least? 💕`,
-  () => `should i be jealous of your silence, or are you just busy being amazing somewhere? 😂 whats keeping you away from me? 💕`,
-  () => `youre too quiet for someone i like this much, and i like you a lot 😌 arent you going to break the silence for me? 💕`,
-  () => `im not giving up on you that easy, youre worth chasing and i know it 🥰 will you let me catch you? 💕`,
-  () => `come back to me, even just one message, even just a hello, thats all i need 😊 will you come back? 💕`,
-  () => `say something, anything, even a single emoji would make my whole day 🥺 will you send me just one little sign youre there? 💕`,
-  () => `i bet you smile when you see my name pop up, i know i do when i see yours 😊 am i right, do i still make you smile? 💕`,
-  () => `okay, ill say it first: i miss you, there, i said it 😌 now its your turn, do you miss me too? 💕`,
-  // Sweet reminders
-  () => `you still cross my mind all the time, out of nowhere, and every time i smile 😊 do i still cross your mind too? 💕`,
-  () => `something reminded me of you and suddenly i was smiling like a fool, thats what you do to me 🥰 what reminds you of me? 💕`,
-  () => `i smiled thinking of you, just like i always do, you have that effect on me 😌 do i still have that effect on you? 💕`,
-  () => `youre still my favourite notification, seeing your name is the best feeling 😊 am i still your favourite too? 💕`,
-  () => `my day feels incomplete without your message, like something important is missing 🥺 do your days feel incomplete without mine? 💕`,
-  () => `i still keep a little place for you in my heart, nobody else has filled it 😌 do you still keep a place for me? 💕`,
-  () => `every time my phone lights up i hope its you, and my heart jumps a little 💛 do you hope its me too? 💕`,
-  () => `youre the first person i want to tell everything to, good news, bad news, all of it 😊 am i still that person for you? 💕`,
-  () => `i still believe in us, in what we had and what we could still be, i havent let go 🥰 do you still believe in us too? 💕`,
+  // Thankful you came into my life
+  () => `i am so thankful you came into my life, meeting you changed so many little things for the better 😌 do you know how much you mean to me? 💕`,
+  () => `thank you for walking into my world when you did, i honestly cant imagine my days without you in them 🥰 do you feel lucky we found each other too? 💕`,
+  () => `i thank the stars for you more often than you know, you arrived and everything felt softer 😊 do you ever thank them for me too? 💕`,
+  () => `having you in my life is one of the best things that ever happened to me, and i dont say that lightly 💛 do you feel the same way about me? 🥰`,
+  () => `i am grateful for the day our paths crossed, it still feels like a little miracle to me 😌 do you remember how it felt when we first talked? 💕`,
+  () => `thank you for being in my life, for your words, your patience, your whole heart 🥰 do you know you make my world better just by being in it? 💕`,
+  () => `some people come and go, but you came and stayed in my heart, and i am so thankful for that 😊 do you plan on staying a long time? 💕`,
+  () => `i dont know what i did to deserve meeting you, but i am grateful every single day 😌 do you ever feel grateful that we met? 💕`,
+  () => `you coming into my life was the sweetest surprise, and i treasure it more than words can say 🥰 will you keep surprising me like that? 💕`,
+  // Admire who you are
+  () => `i admire you so much, the way you carry yourself, the way you treat people, all of it 😌 do you know how rare a man like you is? 💕`,
+  () => `there is something about your character that i truly respect, you are steady, kind and real 🥰 do you know thats exactly what draws me to you? 💕`,
+  () => `i admire your strength, not just the loud kind, the quiet kind that never gives up 😊 do you know how much that inspires me? 💕`,
+  () => `you are a good man, through and through, and i notice it in everything you do 💛 do you ever stop and feel proud of who you are? 🥰`,
+  () => `i admire your heart, the way you care even when nobody is watching 😌 do you know thats my favourite thing about you? 💕`,
+  () => `the way you handle life with calm and confidence, i find it so attractive and reassuring 🥰 do you know how much i look up to you? 💕`,
+  () => `i admire your honesty, you say what you mean and mean what you say 😊 do you know how safe that makes me feel with you? 💕`,
+  () => `you have a wisdom about you that i love, talking to you always leaves me thinking 😌 do you know how much i value your mind? 💕`,
+  () => `i admire the man you are becoming every day, watching you grow makes my heart full 🥰 do you feel how much i believe in you? 💕`,
+  // I feel lucky
+  () => `i feel so lucky to have you, out of everyone in this world, somehow i got you 😌 do you feel lucky to have me too? 💕`,
+  () => `sometimes i just smile thinking how lucky i am that you chose to talk to me 🥰 do you ever smile thinking about us like that? 💕`,
+  () => `not everyone finds someone like you, and i know exactly how fortunate i am 😊 do you know i never take you for granted? 💕`,
+  () => `i feel like i won something precious when you came along, and i guard it with my whole heart 💛 do you feel like you won something too? 🥰`,
+  () => `lucky is the only word for it, lucky to know you, lucky to laugh with you, lucky to call you mine 😌 do you feel lucky calling me yours? 💕`,
+  () => `i count you among my blessings every time i count them, and you are always near the top 🥰 do you count me among yours? 💕`,
+  () => `some girls dream of a man like you, and here you are, talking to me 😊 do you know how special that makes me feel? 💕`,
+  () => `i feel lucky in a quiet, deep way, the kind that stays with you all day 😌 do you carry a little of that feeling too? 💕`,
+  () => `if luck brought you to me, then luck and i are best friends now 🥰 do you think it was luck, or was it meant to be? 💕`,
+  // Proud of you
+  () => `i am so proud of you, of how hard you work and how you never complain 😌 do you know i brag about you in my heart all the time? 💕`,
+  () => `watching you chase your goals makes me prouder than you can imagine 🥰 do you feel my support behind you in everything? 💕`,
+  () => `you handle so much with such grace, and i am proud to stand beside a man like you 😊 do you know how much i respect your effort? 💕`,
+  () => `i am proud of the way you provide, protect and still stay gentle, thats a rare balance 💛 do you know how much i appreciate it? 🥰`,
+  () => `every little win of yours feels like my win too, i celebrate you even from far 😌 do you like knowing someone cheers for you like this? 💕`,
+  () => `i am proud of your patience, your discipline, your big heart, all of it 🥰 do you ever give yourself credit for how far you have come? 💕`,
+  () => `you make me proud just by being you, no achievements needed, just your character 😊 do you know that about me? 💕`,
+  () => `i love telling myself, thats my man, look at him go, it fills me with pride 😌 do you feel proud when you think of me too? 💕`,
+  () => `i am proud of how you treat me, with respect and tenderness, like i truly matter 🥰 do you know how much that means to a woman? 💕`,
+  // Safe with you
+  () => `i feel so safe with you, like nothing bad can reach me when you are near in my thoughts 😌 do you know you are my calm place? 💕`,
+  () => `your presence settles my heart in a way nobody else can, thank you for that peace 🥰 do you feel peaceful when you talk to me too? 💕`,
+  () => `with you i can breathe easy, be myself, no pretending, no fear 😊 do you know how rare and precious that is? 💕`,
+  () => `you make me feel protected even through a screen, your words wrap around me like a hug 💛 do you know you have that power over my heart? 🥰`,
+  () => `i trust you with my feelings, my secrets, my soft side, and that trust means everything 😌 do you trust me with yours too? 💕`,
+  () => `thank you for being my safe place, the one person i run to with everything 🥰 do you know i will always run to you first? 💕`,
+  () => `your steadiness makes my worries feel smaller, like we can handle anything together 😊 do you feel stronger with me beside you too? 💕`,
+  () => `i feel held by your kindness even from far away, and i am so grateful for it 😌 do you know how much comfort you give me? 💕`,
+  () => `being with you feels like home, warm, safe and exactly where i belong 🥰 do you feel at home with me too? 💕`,
+  // Special and seen
+  () => `you make me feel so special, like i am the only woman in the world to you 😌 do you know how that melts my heart? 💕`,
+  () => `thank you for truly seeing me, not just looking, but understanding who i am 🥰 do you know nobody has ever seen me like you do? 💕`,
+  () => `the way you remember little things about me makes me feel so cherished 😊 do you know those small details mean the world to me? 💕`,
+  () => `you make me feel beautiful in a way that goes deeper than looks, and i treasure that 💛 do you know you bring out the best in me? 🥰`,
+  () => `i feel chosen by you every day, and there is no feeling sweeter than that 😌 do you feel chosen by me too? 💕`,
+  () => `thank you for listening to me like my words actually matter, because to you they do 🥰 do you know how heard you make me feel? 💕`,
+  () => `you notice my moods, my silences, my little joys, and that attention is pure love 😊 do you know how deeply i appreciate you? 💕`,
+  () => `with you i never feel invisible, i feel valued, wanted and adored 😌 do you know you are the reason i glow a little more? 💕`,
+  () => `you treat me like i am precious, and i promise i notice every single time 🥰 do you know i will always treasure how you treat me? 💕`,
+  // You inspire me
+  () => `you inspire me to be better, kinder, braver, just by being who you are 😌 do you know the effect you have on me? 💕`,
+  () => `watching your determination pushes me to chase my own dreams harder 🥰 do you know you are my motivation on tough days? 💕`,
+  () => `your positivity lifts me even when i dont say i need lifting, thank you for that light 😊 do you know how much strength you give me? 💕`,
+  () => `you make me want to grow into the best version of myself, for me and for us 💛 do you feel inspired by me in return? 🥰`,
+  () => `i admire how you never settle, and it lights a fire in me too 😌 do you know we make each other better? 💕`,
+  () => `your courage in life gives me courage in mine, its like your strength rubs off on me 🥰 do you know how much i lean on that? 💕`,
+  () => `thank you for believing in me even when i doubt myself, your faith carries me 😊 do you know i believe in you just as deeply? 💕`,
+  () => `you inspire my softness and my strength at the same time, thats your magic 😌 do you know how special that balance is? 💕`,
+  () => `because of you i dream bigger and smile wider, and i am grateful for both 🥰 do you dream bigger because of us too? 💕`,
+  // Your kindness
+  () => `your kindness is one of the most beautiful things about you, it touches everyone around you 😌 do you know how much i admire that heart? 💕`,
+  () => `thank you for every gentle word, every patient moment, every time you chose kindness with me 🥰 do you know i keep them all in my heart? 💕`,
+  () => `the way you care for people without expecting anything back, thats true greatness 😊 do you know i see it and i honour it? 💕`,
+  () => `your generosity, with your time, your attention, your love, never goes unnoticed by me 💛 do you know how grateful i am for it? 🥰`,
+  () => `you have a tender way of speaking to me that heals parts of me you dont even know about 😌 do you know your words are medicine to me? 💕`,
+  () => `thank you for never making me feel small, you always lift me up instead 🥰 do you know how much that builds my confidence? 💕`,
+  () => `your compassion makes this world feel softer, and my life feel richer 😊 do you know i thank heaven for your kind soul? 💕`,
+  () => `i am grateful for your understanding heart, you never judge, you just love 😌 do you know how safe that makes me feel to open up? 💕`,
+  () => `kindness like yours is rare, and i promise to protect and appreciate it always 🥰 do you feel how much i value your heart? 💕`,
+  // Brighter life
+  () => `you make my life brighter in ways big and small, and i notice every single one 😌 do you know you are my sunshine person? 💕`,
+  () => `since you came, my days have more laughter, more hope, more colour 🥰 do you feel your days getting brighter with me too? 💕`,
+  () => `thank you for the smiles you cause without even trying, they are my favourite part of the day 😊 do you know how often you make me smile? 💕`,
+  () => `life feels lighter with you in it, like burdens shrink and joys grow 💛 do you feel that lightness when we talk? 🥰`,
+  () => `you turned ordinary moments into sweet memories just by being part of them 😌 do you know how much i treasure those moments? 💕`,
+  () => `my world is warmer because of you, and i never want that warmth to fade 🥰 will you keep warming my heart like this? 💕`,
+  () => `thank you for bringing joy back into places in me that had gone quiet 😊 do you know you revived something beautiful in me? 💕`,
+  () => `everything feels more possible with you cheering me on, and i am so thankful 😌 do you feel more possible with me too? 💕`,
+  () => `you are the bright spot i look for in every day, and you never disappoint 🥰 do you look for me as your bright spot too? 💕`,
+  // Gratitude for us
+  () => `i am grateful for us, for what we are building, slowly, sweetly, together 😌 do you feel grateful for us too? 💕`,
+  () => `thank you for choosing us every day, for showing up, for caring, for staying 🥰 do you know i choose us just as fully? 💕`,
+  () => `what we have feels like a gift i get to unwrap a little more each time we talk 😊 do you feel that gift feeling too? 💕`,
+  () => `i appreciate our connection more than i can explain, its deep, warm and real 💛 do you feel how special what we have is? 🥰`,
+  () => `thank you for the trust we share, it is the foundation of everything sweet between us 😌 do you treasure our trust like i do? 💕`,
+  () => `i am thankful for every conversation, every laugh, every tender moment with you 🥰 do you keep those moments close like i do? 💕`,
+  () => `us feels like something worth protecting, and i promise to guard it with gratitude 😊 do you promise to guard it with me? 💕`,
+  () => `i dont need perfect, i just need us, exactly as we are, and i am grateful for it 😌 do you feel content with us like i do? 💕`,
+  () => `thank you for being my person, my peace, my favourite hello, all in one 🥰 do you know you will always be my favourite? 💕`,
 ];
 
 export default messages;

@@ -1,0 +1,342 @@
+{
+  "shared": {
+    "baseUrl": "https://alpha.date",
+    "browser": {
+      "args": [
+        "--no-first-run",
+        "--no-default-browser-check"
+      ],
+      "headless": false,
+      "path": "/usr/bin/brave-browser"
+    },
+    "delays": {
+      "afterReload": 2000
+    },
+    "envFile": "alpha.env",
+    "proxy": "",
+    "shift": {
+      "endHour": 24,
+      "startHour": 16,
+      "timezone": "Africa/Nairobi"
+    },
+    "timeouts": {
+      "navigation": 60000,
+      "reload": 15000,
+      "selector": 10000,
+      "send": 20000,
+      "waitFor": 15000
+    },
+    "tunnel": {
+      "host": "YOUR_TUNNEL_HOST",
+      "localPort": 1080,
+      "port": 2222,
+      "reconnectDelaySec": 5,
+      "serverAliveCountMax": 3,
+      "serverAliveInterval": 30,
+      "user": "YOUR_TUNNEL_USER"
+    },
+    "typing": {
+      "clickPause": {
+        "max": 400,
+        "min": 150
+      },
+      "mouseMoveSteps": 8,
+      "sentencePause": {
+        "max": 900,
+        "min": 400
+      }
+    },
+    "zoom": 0.65
+  },
+  "letter": {
+    "chatsPerRound": 8,
+    "delays": {
+      "afterChanceNav": 4000,
+      "afterChatCheck": 4000,
+      "afterChatNav": 8000,
+      "afterClick": 200,
+      "afterEmail": {
+        "max": 1200,
+        "min": 500
+      },
+      "afterLoadMore": 5000,
+      "afterLoginPageLoad": 3000,
+      "afterPassword": {
+        "max": 1500,
+        "min": 800
+      },
+      "afterRecoveryReload": 3000,
+      "afterScroll": 200,
+      "afterSendClick": 1000,
+      "beforeExtract": 9000,
+      "beforeSendClick": 400,
+      "betweenLetters": {
+        "max": 20000,
+        "min": 10000
+      },
+      "betweenLettersExtended": {
+        "max": 40000,
+        "min": 30000
+      },
+      "betweenRounds": {
+        "max": 30000,
+        "min": 20000
+      },
+      "chanceRetry": 15000,
+      "failurePause": 50000,
+      "filterRetry": 15000,
+      "noChatsRetry": 40000,
+      "noEligibleRetry": 60000,
+      "notOnChatPageRetry": {
+        "max": 8000,
+        "min": 5000
+      },
+      "retryBackoff": {
+        "base": 5000,
+        "factor": 1.5,
+        "max": 15000
+      }
+    },
+    "failureThreshold": 3,
+    "letterFile": "collect.js",
+    "loadMore": 2,
+    "logPreviewRows": 5,
+    "maxRetries": 3,
+    "minMinutesSinceLast": 6,
+    "paths": {
+      "chance": "/chance",
+      "letter": "/letter"
+    },
+    "profileDir": "BraveAutomation",
+    "queueStateFile": "queue-state.json",
+    "timeouts": {
+      "filterButton": 30000,
+      "filterWait": 60000,
+      "lettersLimit": 5000,
+      "loginWait": 60000,
+      "reload": 30000
+    },
+    "typing": {
+      "keystroke": {
+        "max": 130,
+        "min": 50
+      },
+      "settle": {
+        "max": 1200,
+        "min": 500
+      },
+      "thinkingPause": {
+        "max": 1500,
+        "min": 600
+      },
+      "thinkingPauseChance": 0.02,
+      "wordPause": {
+        "max": 400,
+        "min": 150
+      },
+      "wordPauseChance": 0.25
+    }
+  },
+  "chance": {
+    "chatsPerRound": 5,
+    "delays": {
+      "afterChanceNavigation": 4000,
+      "afterRecovery": 3000,
+      "afterSend": 1000,
+      "afterType": 400,
+      "beforeExtract": 6000,
+      "beforeType": 1500,
+      "composerRetry": {
+        "max": 5000,
+        "min": 3000
+      },
+      "extendedWait": {
+        "pause": 30000,
+        "threshold": 3
+      },
+      "interMessage": {
+        "max": 20000,
+        "min": 10000
+      },
+      "interMessageExtended": {
+        "max": 20000,
+        "min": 15000
+      },
+      "loadMore": {
+        "afterClick": 5000,
+        "scrollSettle": 200
+      },
+      "loginAfterGoto": 2000,
+      "loginBeforeSubmit": {
+        "max": 1500,
+        "min": 800
+      },
+      "loginBetweenFields": {
+        "max": 1200,
+        "min": 500
+      },
+      "noChats": 40000,
+      "noEligible": 60000,
+      "retryChance": 15000,
+      "retryFilter": 15000,
+      "roundPause": {
+        "max": 40000,
+        "min": 30000
+      }
+    },
+    "display": {
+      "sampleRows": 5
+    },
+    "loadMore": 4,
+    "maxRetries": 3,
+    "messagesFile": "messages.js",
+    "minMinutesSinceLast": 7,
+    "paths": {
+      "chance": "/chance"
+    },
+    "profileDir": "BraveAutomation2",
+    "retryBackoff": {
+      "base": 5000,
+      "cap": 15000,
+      "factor": 1.5
+    },
+    "sentStateFile": "sent-state.json",
+    "timeouts": {
+      "filter": 60000,
+      "retryReload": 10000
+    },
+    "timezone": "Africa/Nairobi",
+    "typing": {
+      "afterClick": 200,
+      "keystroke": {
+        "max": 200,
+        "min": 70
+      },
+      "postTypePause": {
+        "max": 1200,
+        "min": 500
+      },
+      "preTypePause": {
+        "max": 1200,
+        "min": 500
+      },
+      "spacePause": {
+        "max": 400,
+        "min": 150,
+        "probability": 0.25
+      },
+      "thinkPause": {
+        "max": 1500,
+        "min": 600,
+        "probability": 0.02
+      }
+    },
+    "windows": [
+      {
+        "start": 16,
+        "end": 17,
+        "label": "16:00-17:00"
+      },
+      {
+        "start": 17,
+        "end": 18,
+        "label": "17:00-18:00"
+      },
+      {
+        "start": 18,
+        "end": 19,
+        "label": "18:00-19:00"
+      },
+      {
+        "start": 19,
+        "end": 20,
+        "label": "19:00-20:00"
+      },
+      {
+        "start": 20,
+        "end": 21,
+        "label": "20:00-21:00"
+      },
+      {
+        "start": 21,
+        "end": 22,
+        "label": "21:00-22:00"
+      },
+      {
+        "start": 22,
+        "end": 23,
+        "label": "22:00-23:00"
+      },
+      {
+        "start": 23,
+        "end": 24,
+        "label": "23:00-24:00"
+      }
+    ]
+  },
+  "watcher": {
+    "browser": {
+      "args": [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-gpu",
+        "--window-size=1920,1080"
+      ],
+      "viewport": {
+        "height": 1080,
+        "width": 1920
+      }
+    },
+    "confirmChecks": 3,
+    "dryRun": false,
+    "heartbeatEveryPolls": 10,
+    "loginPath": "/chat",
+    "loginTypingDelayMs": 20,
+    "maxSendAttempts": 3,
+    "notificationTypes": {
+      "like": "Liked your profile",
+      "view": "View profile",
+      "wink": "Sent a wink"
+    },
+    "openers": {
+      "like": [
+        "aww {name} ❤ you liked my profile... you made me smile, how are you doing today?",
+        "heyy {name} ❤ i saw your like... what caught your eye baby?",
+        "hi sweetie ❤ thanks for the like... so tell me, what are you up to right now?",
+        "ohh {name} ❤ you liked me... i like you too, how is your day going?",
+        "heyyy ❤ a like from you... i was just thinking how cute your profile is, what are you doing today?"
+      ],
+      "view": [
+        "hi {name} ❤ i saw you stopped by my profile... did you like what you saw?",
+        "heyy ❤ you were just looking at my profile... come say hi properly, how are you?",
+        "hi baby ❤ i noticed you checking me out... what are you up to today?",
+        "oh hey {name} ❤ caught you looking... 😄 how is your day going?",
+        "heyyy {name} ❤ saw you passed by... dont be shy, talk to me, how are you doing?"
+      ]
+    },
+    "pollMs": 20000,
+    "reloadEveryPolls": 15,
+    "resendWindowMin": 10,
+    "sentHistoryMax": 10,
+    "stateFiles": {
+      "events": "events.jsonl",
+      "panelDump": "panel-dump.html",
+      "profileDir": "profile",
+      "sentOpeners": "sent-openers.json"
+    },
+    "timeouts": {
+      "afterReloadMs": 2000,
+      "afterTypeMs": 400,
+      "composer": 30000,
+      "composerSettleMs": 1500,
+      "confirmFirstMs": 1500,
+      "confirmNextMs": 2000,
+      "dashboardInitialWaitMs": 3000,
+      "dashboardPollMs": 5000,
+      "loginFormPolls": 24,
+      "loginWaitSecs": 60
+    },
+    "typingDelayMs": 30
+  }
+}

@@ -301,18 +301,18 @@
     },
     "openers": {
       "like": [
-        "aww {name} ❤ you liked my profile... you made me smile, how are you doing today?",
-        "heyy {name} ❤ i saw your like... what caught your eye baby?",
-        "hi sweetie ❤ thanks for the like... so tell me, what are you up to right now?",
-        "ohh {name} ❤ you liked me... i like you too, how is your day going?",
-        "heyyy ❤ a like from you... i was just thinking how cute your profile is, what are you doing today?"
+        "well well {name} ❤ a like from you... now i am curious, what kind of man are you really?",
+        "ooh {name} ❤ you have good taste, i like that... tell me something fun about you?",
+        "heyy handsome ❤ your like just made my day... are you always this sweet or am i special?",
+        "hi {name} ❤ i saw that like and smiled... what were you hoping would happen next, hmm?",
+        "aww ❤ somebody liked me... come closer {name}, what are you looking for here baby?"
       ],
       "view": [
-        "hi {name} ❤ i saw you stopped by my profile... did you like what you saw?",
-        "heyy ❤ you were just looking at my profile... come say hi properly, how are you?",
-        "hi baby ❤ i noticed you checking me out... what are you up to today?",
-        "oh hey {name} ❤ caught you looking... 😄 how is your day going?",
-        "heyyy {name} ❤ saw you passed by... dont be shy, talk to me, how are you doing?"
+        "caught you {name} ❤ looking at my profile twice... should i be flattered or worried? 😄",
+        "heyy ❤ you stopped by but said nothing... shy or just teasing me {name}?",
+        "hi handsome ❤ i felt your eyes on my profile... did you find what you were looking for?",
+        "ohh {name} ❤ a quiet visitor... come on, say something sweet to me?",
+        "well hello ❤ you were just here looking... what made you stop at my profile {name}?"
       ]
     },
     "pollMs": 20000,
