@@ -36,7 +36,9 @@
 //   - Targets: NEW / non-paying men who liked or winked. Blue users
 //     ("please write him" suggestions) are panel-only items with no API
 //     flag, so flag flips never fire on them — the rule holds by design.
-//   - Send an opener even if already talked to.
+//   - Skip men already in an ongoing chat (man has sent a real message,
+//     or 4+ text messages exchanged) — opener mid-conversation looks bad
+//     (Avinash report 2026-12-17).
 //   - 10 predefined openers (5 likes / 5 views) from config.json, the
 //     SAME pool as the browser watcher; personalised with {name}; nobody
 //     gets the same opener twice (own sent-openers.json, separate from
@@ -143,9 +145,11 @@ async function fetchProfiles() {
 async function fetchChatExternalIds(chatUid) {
   const res = await apiPost("/chatList/chatHistory", { chat_id: chatUid, page: 1 });
   const msgs = Array.isArray(res.response) ? res.response : [];
+  const texts = msgs.filter(m => (m.message_content || "").trim() && String(m.message_type || "").includes("TEXT"));
+  const senders = new Set(texts.map(m => String(m.sender_external_id)));
   for (const m of msgs) {
     if (m.sender_external_id && m.recipient_external_id) {
-      return { senderId: m.sender_external_id, recipientId: m.recipient_external_id };
+      return { senderId: m.sender_external_id, recipientId: m.recipient_external_id, ongoing: texts.length >= 4 || senders.size >= 2 };
     }
   }
   return null;
@@ -195,8 +199,9 @@ async function sendOpener(chat, userDetail, profiles, kind) {
   const prof = profiles.get(chat.female_id);
   if (!prof) { log(`Skip ${manName}: no model profile for female_id=${chat.female_id}`); return "skipped"; }
   if (prof.online !== 1) { log(`Skip ${manName} (sender ${prof.name} is offline)`); return "skipped"; }
-  const opener = pickOpener(kind, manName, manAge);
   const ids = await fetchChatExternalIds(chat.chat_uid);
+  if (ids && ids.ongoing) { log("Skip " + manName + " (ongoing chat, no opener mid-conversation)"); return "skipped"; }
+  const opener = pickOpener(kind, manName, manAge);
   if (!ids) { log(`Skip ${manName}: could not resolve recipient external ID (no message history)`); return false; }
   try {
     await apiPost("/chat/enableChat", { chat_uid: chat.chat_uid });
