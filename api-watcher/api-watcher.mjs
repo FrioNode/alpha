@@ -198,6 +198,7 @@ async function sendOpener(chat, userDetail, profiles, kind) {
   }
   const prof = profiles.get(chat.female_id);
   if (!prof) { log(`Skip ${manName}: no model profile for female_id=${chat.female_id}`); return "skipped"; }
+  if (prof.man_profile === 1) { log("Skip " + manName + " (male model profile)"); return "skipped"; }
   if (prof.online !== 1) { log(`Skip ${manName} (sender ${prof.name} is offline)`); return "skipped"; }
   const ids = await fetchChatExternalIds(chat.chat_uid);
   if (ids && ids.ongoing) { log("Skip " + manName + " (ongoing chat, no opener mid-conversation)"); return "skipped"; }

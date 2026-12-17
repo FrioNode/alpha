@@ -132,7 +132,7 @@ function pickEligibleChats(chats, profiles, lastN, minMinutes) {
   if (!chats.length) return [];
   const sendable = chats.filter(c => {
     const prof = profiles.get(c.female_id);
-    return prof && prof.online === 1;
+    return prof && prof.online === 1 && prof.man_profile !== 1;
   });
   console.log(`👩 Senders online: ${sendable.length}/${chats.length} chats have an online sender`);
   const tail = sendable.slice(-lastN);

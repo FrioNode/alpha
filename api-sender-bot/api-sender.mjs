@@ -61,6 +61,7 @@ async function cycle() {
 
     const mine = active.filter((s) => s.woman_external_id === p.external_id);
     if (mine.length > 0) { skipped += 1; continue; }
+    if (p.man_profile === 1) { log(p.name + ": male model profile, skipping sender"); skipped += 1; continue; }
     if (!p.online) { log(`${p.name}: offline, template ready, not starting`); skipped += 1; continue; }
     if (templates.length === 0) { log(`${p.name}: online but no template id yet (dry-run add), cannot start`); continue; }
 

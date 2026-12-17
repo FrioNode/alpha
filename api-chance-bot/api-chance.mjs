@@ -132,7 +132,7 @@ function pickEligibleChats(chats, details, profiles, lastN, minMinutes) {
   // N of those.
   const sendable = chats.filter(c => {
     const prof = profiles.get(c.female_id);
-    return prof && prof.online === 1;
+    return prof && prof.online === 1 && prof.man_profile !== 1;
   });
   console.log(`👩 Senders online: ${sendable.length}/${chats.length} chats have an online sender`);
   const tail = sendable.slice(-lastN);
@@ -217,7 +217,7 @@ async function runRound() {
   const profiles = await fetchProfiles();
   const sendable = chats.filter(c => {
     const prof = profiles.get(c.female_id);
-    return prof && prof.online === 1;
+    return prof && prof.online === 1 && prof.man_profile !== 1;
   });
   const tail = sendable.slice(-CHATS_PER_ROUND);
   const details = await fetchUserDetails(tail.map(c => c.chat_uid));
