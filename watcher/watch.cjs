@@ -189,14 +189,18 @@ function classify(item) {
   return red ? 'RED' : 'plain';
 }
 
-// What the watcher replies to (his rule, 2026-11-20): viewed ("View profile"),
-// liked ("Liked your profile"), winked ("Sent a wink") — and NOTHING else.
+// What the watcher replies to (Benson rule, 2026-12-18): liked
+// ("Liked your profile") and winked ("Sent a wink") ONLY.
+// Profile views ("View profile") are IGNORED permanently — view
+// openers fired wrongly (incl. for male models, browser watcher
+// cannot tell which model). API watcher already handles likes/winks.
 // Blue users ("please write him a letter/message") are IGNORED completely.
 // Even if we've interacted with the man before, still send the opener.
 function shouldSend(item, kind) {
   // Blue users: "please write him a letter/message" — IGNORE completely.
   if (/please write him/i.test(item.msg)) return false;
-  return Object.values(NOTIF_TYPES).includes(item.msg);
+  if (item.msg === NOTIF_TYPES.view) return false; // ignore profile views
+  return item.msg === NOTIF_TYPES.like || item.msg === NOTIF_TYPES.wink;
 }
 
 async function dumpPanel(page) {
